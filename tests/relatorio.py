@@ -2098,6 +2098,20 @@ CASOS = [
           "test_painel_abas.TestSecoesNaTela.test_sem_cpf_na_tela_do_administrador",
           "test_painel_abas.TestSecoesDoPorteiro.test_porteiro_ve_as_secoes_sem_cpf_e_sem_exportar",
           "test_painel_abas.TestNadaDeCpf.test_nenhuma_consulta_devolve_cpf"]),
+    caso("CT-163", ["RF14"], POSITIVO,
+         "Console abre no Controle de acesso, junto do campo Comando",
+         "Na página Controle de acesso, clicar em \"Console\"; digitar "
+         "\"ajuda\" e um comando com erro; ir ao Cadastro e voltar.",
+         "O console aparece na própria página, logo abaixo do campo Comando "
+         "(antes só aparecia ao ir ao Cadastro, achado do aluno na 3.6); "
+         "a ajuda e o erro abrem ali; no Cadastro ele não aparece e, de "
+         "volta ao Controle, continua lá.",
+         ["test_interface_comando.TestConsoleNaPaginaDoComando.test_o_console_fica_na_pagina_do_campo_comando",
+          "test_interface_comando.TestConsoleNaPaginaDoComando.test_clicar_em_console_no_controle_abre_ali",
+          "test_interface_comando.TestConsoleNaPaginaDoComando.test_comando_com_detalhes_abre_o_console_no_controle",
+          "test_interface_comando.TestConsoleNaPaginaDoComando.test_erro_abre_o_console_no_controle",
+          "test_interface_comando.TestConsoleNaPaginaDoComando.test_nao_aparece_no_cadastro",
+          "test_interface_comando.TestConsoleNaPaginaDoComando.test_fechar_e_abrir_de_novo_no_controle"]),
     caso_da_linguagem(
         "CT-108", "Semântico", ["RN46", "RN48"], NEGATIVO,
         "Empresa e motivo: as mesmas regras do formulário",

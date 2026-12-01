@@ -192,6 +192,73 @@ class TestCampoComando(BaseComando):
 # ----------------------------------------------------------------------
 # A saída rápida de antes continua (só o CPF ou só a placa)
 # ----------------------------------------------------------------------
+class TestConsoleNaPaginaDoComando(BaseComando):
+    """3.6.1 (achado do aluno): clicado no Controle de acesso, o console
+    abria na página Cadastro, escondida (de quando o campo Comando ficava
+    lá), e só aparecia ao ir ao Cadastro. Agora fica na página do campo."""
+
+    def no_controle(self):
+        self.app.ir_para(self.app.aba_controle)
+        self.janela.update_idletasks()
+
+    def pagina_do_console(self):
+        """A página (aba) em que o console está posto, ou None."""
+        c = self.painel.console
+        if c.winfo_manager() != "place":
+            return None
+        return c.nametowidget(c.place_info()["in"])
+
+    def test_o_console_fica_na_pagina_do_campo_comando(self):
+        pagina = self.painel.linha.winfo_toplevel()
+        self.assertIs(self.painel.console.master, self.app.aba_controle)
+        self.assertTrue(str(self.painel.linha).startswith(
+            str(self.app.aba_controle)))
+        self.assertIs(pagina, self.janela)
+
+    def test_clicar_em_console_no_controle_abre_ali(self):
+        self.no_controle()
+        self.painel.alternar_console()
+        self.janela.update_idletasks()
+        self.assertTrue(self.painel.console_aberto)
+        self.assertIs(self.pagina_do_console(), self.app.aba_controle)
+        self.assertEqual(self.app.abas.select(), str(self.app.aba_controle))
+        # encostado à direita da página (a janela dos testes fica escondida:
+        # a altura certa, logo abaixo do campo, é conferida na janela real)
+        info = self.painel.console.place_info()
+        self.assertEqual((info["relx"], info["anchor"]), ("1", "ne"))
+
+    def test_comando_com_detalhes_abre_o_console_no_controle(self):
+        self.no_controle()
+        self.comando("ajuda")
+        self.janela.update_idletasks()
+        self.assertIs(self.pagina_do_console(), self.app.aba_controle)
+
+    def test_erro_abre_o_console_no_controle(self):
+        self.no_controle()
+        self.comando("entrada 123")
+        self.janela.update_idletasks()
+        self.assertTrue(self.painel.console_aberto)
+        self.assertIs(self.pagina_do_console(), self.app.aba_controle)
+
+    def test_nao_aparece_no_cadastro(self):
+        """O console é do Controle: na página Cadastro ele não aparece."""
+        self.no_controle()
+        self.painel.alternar_console()
+        self.app.ir_para(self.app.aba_cad)
+        self.janela.update_idletasks()
+        self.assertNotIn(str(self.painel.console),
+                         [str(w) for w in self.app.aba_cad.winfo_children()])
+        self.assertIs(self.pagina_do_console(), self.app.aba_controle)
+
+    def test_fechar_e_abrir_de_novo_no_controle(self):
+        self.no_controle()
+        self.painel.alternar_console()
+        self.painel._esc()
+        self.assertIsNone(self.pagina_do_console())
+        self.painel.alternar_console()
+        self.assertIs(self.pagina_do_console(), self.app.aba_controle)
+
+
 class TestSaidaRapidaContinua(BaseComando):
     entrar_como = "porteiro"
 

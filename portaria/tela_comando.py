@@ -410,7 +410,11 @@ class PainelComando:
         self.btn_console = link(self.linha_resposta, "Console",
                                 self.alternar_console, fundo=fundo)
         self.btn_console.pack(side="right")
-        self.console = Console(tela.aba, self.fechar_console)
+        # 3.6.1: o console abre na página do campo Comando (o Controle de
+        # acesso). Antes ficava na página Cadastro (de quando o campo
+        # morava lá) e, clicado no Controle, só aparecia ao ir ao Cadastro.
+        self.pagina = tela.aba_controle
+        self.console = Console(self.pagina, self.fechar_console)
         self.console_aberto = False
 
     # --- texto e realce ----------------------------------------------
@@ -501,7 +505,7 @@ class PainelComando:
             self.abrir_console()
 
     def abrir_console(self):
-        aba = self.tela.aba
+        aba = self.pagina
         aba.update_idletasks()
         y = (self.linha_resposta.winfo_rooty() - aba.winfo_rooty()
              + self.linha_resposta.winfo_height() + px(4))

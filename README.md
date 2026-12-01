@@ -4,7 +4,7 @@ Projeto da disciplina **Teoria da Computação e Compiladores** (8º período �
 Controle de entrada e saída de pessoas no campus, feito em Python com Tkinter, e
 relacionado com as fases de um compilador (léxica, sintática e semântica).
 
-**Versão atual: 3.6** (projeto final, Atividade A3, com todos os desafios extras) — veja [Versões](#versões). Download (instalador ou `.exe` portátil) na página de [Releases](https://github.com/Kauhan33/sistema-portaria/releases).
+**Versão atual: 3.6.1** (projeto final, Atividade A3, com todos os desafios extras) — veja [Versões](#versões). Download (instalador ou `.exe` portátil) na página de [Releases](https://github.com/Kauhan33/sistema-portaria/releases).
 
 ![Tela Controle de acesso](docs/design/final/v34_controle_claro.png)
 
@@ -136,7 +136,7 @@ logado e ativo.
 python -m unittest -v
 ```
 
-1611 testes (biblioteca padrão `unittest`) cobrindo o **enunciado da
+1617 testes (biblioteca padrão `unittest`) cobrindo o **enunciado da
 Atividade A3 item por item** (`tests/test_enunciado_a3.py`: as três telas, os
 requisitos técnicos e os desafios extras, além de um teste de que usar as telas
 não consome os recursos do Windows), os **módulos da 3.2**
@@ -1015,6 +1015,14 @@ danificado):
 | `entrega/` | O que vai para a faculdade (Word com capa, prints, .exe) — local, fora do git |
 
 ## Versões
+
+**3.6.1** (30/11/2026) — **correção**: no Controle de acesso, o
+link **Console** (embaixo do campo Comando) abria o console na página
+Cadastro, escondida, e ele só aparecia ao ir ao Cadastro (achado do
+aluno). Agora o console abre na própria página do campo, logo abaixo
+dele, pelo clique, pela ajuda ou por um erro. Os testes antigos só
+conferiam que o console estava "aberto"; os novos conferem em que
+página ele aparece (CT-163). Sem mudança no banco.
 
 **3.6** (18/11/2026) — **encomendas e chaves ligadas às pessoas, sugestões de
 preenchimento e painéis** (pedidos do aluno; banco v17, migrado sozinho, com

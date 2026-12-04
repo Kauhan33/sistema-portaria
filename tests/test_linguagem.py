@@ -286,7 +286,7 @@ class TestSintatico(unittest.TestCase):
         """CT-56 | RF14 | positivo | os 13 comandos viram a árvore certa."""
         casos = {
             "entrada 529.982.247-25 aluno placa ABC1D23": ComandoEntrada,
-            "saida 52998224725 sem carro": ComandoSaida,
+            "saida 52998224725 sem veículo": ComandoSaida,
             "52998224725": ComandoImplicito, "ABC1D23": ComandoImplicito,
             'cadastrar 11144477735 visitante nome "Bruno Almeida" '
             "cel 31987651234": ComandoCadastrar,
@@ -461,10 +461,10 @@ class TestSemantico(BaseBanco):
         self.assertEqual(e.recusa["placa"], "QWE1E34")
         # a placa do cadastro também é conferida (como no formulário)
         self.assertEqual(self.erro(f"entrada {BETO} visitante").regra, "RN12")
-        a = self.analisar(f"entrada {BETO} visitante motivo \"Aula\" sem carro")
+        a = self.analisar(f"entrada {BETO} visitante motivo \"Aula\" sem veículo")
         self.assertIsNone(a.erro)
         self.banco.desativar("cpf", BETO, "agressão ao porteiro", "ana")
-        e = self.erro(f"entrada {BETO} visitante sem carro")
+        e = self.erro(f"entrada {BETO} visitante sem veículo")
         self.assertEqual((e.regra, e.coluna), ("RN12", 9))
 
     def test_porteiro_em_comando_de_admin(self):
@@ -486,7 +486,7 @@ class TestSemantico(BaseBanco):
         """CT-60 | RF14 | positivo | o tipo diferente do cadastro é um
         AVISO (segue, mas pergunta), como a conversão de tipo."""
         a = self.analisar(f"entrada {BETO} prestador empresa \"Alfa Ltda\" "
-                          "motivo \"Aula\" sem carro")
+                          "motivo \"Aula\" sem veículo")
         self.assertIsNone(a.erro)
         self.assertIn(AVISO, [c.estado for c in a.checagens])
         self.assertIn("Registrar como Prestador de serviço?",
@@ -504,14 +504,14 @@ class TestSemantico(BaseBanco):
         """CT-61 | RN24 | positivo | o lançamento de um dia que já fechou e
         a entrada fora da janela da categoria passam no semântico com a
         checagem AUTORIZACAO: a execução abre o diálogo do admin."""
-        a = self.analisar(f"entrada {BETO} visitante motivo \"Aula\" sem carro "
+        a = self.analisar(f"entrada {BETO} visitante motivo \"Aula\" sem veículo "
                           "em 18/10/2026 08:00")
         self.assertIsNone(a.erro)
         self.assertEqual(self.estados(a)["RN17, RN20, RN24"], AUTORIZACAO)
         self.agora = AGORA.replace(hour=19, minute=30)
-        a = self.analisar(f"entrada {BETO} visitante motivo \"Aula\" sem carro as 19:10")
+        a = self.analisar(f"entrada {BETO} visitante motivo \"Aula\" sem veículo as 19:10")
         self.assertEqual(self.estados(a)["RN17, RN20, RN24"], AUTORIZACAO)
-        e = self.erro(f"entrada {BETO} visitante sem carro as 20:00")
+        e = self.erro(f"entrada {BETO} visitante sem veículo as 20:00")
         self.assertEqual(e.regra, "RN07")                  # no futuro
 
     def test_cpf_novo_sem_dados(self):
@@ -531,7 +531,7 @@ class TestSemantico(BaseBanco):
         e = self.erro(f"entrada {BETO} placa ABC1234 placa XYZ9876")
         self.assertIn("informada duas vezes", e.mensagem)
         self.assertEqual(e.coluna, len(f"entrada {BETO} placa ABC1234 ") + 1)
-        e = self.erro(f"entrada {BETO} placa ABC1234 sem carro")
+        e = self.erro(f"entrada {BETO} placa ABC1234 sem veículo")
         self.assertIn("não combinam", e.mensagem)
 
     def test_carro_ja_no_estacionamento(self):
@@ -546,7 +546,7 @@ class TestSemantico(BaseBanco):
         self.assertIsNone(a.erro)
         self.assertEqual(self.estados(a)["RN34"], PERGUNTA)
         self.assertEqual(a.plano.dados["sugerida"], "QWE1E34")
-        a = self.analisar(f"entrada {BETO} motivo \"Aula\" sem carro")
+        a = self.analisar(f"entrada {BETO} motivo \"Aula\" sem veículo")
         self.assertEqual(a.plano.dados["registro"]["placa"], "")
         self.assertEqual(a.plano.dados["sugerida"], "")
 
@@ -554,7 +554,7 @@ class TestSemantico(BaseBanco):
         a = self.analisar("ABC1D23")
         self.assertEqual(a.plano.acao, "saida_carro")
         self.assertEqual(self.estados(a)["RN32"], PERGUNTA)   # saiu junto?
-        a = self.analisar(f"saida {CARLA} sem carro")
+        a = self.analisar(f"saida {CARLA} sem veículo")
         self.assertEqual(a.plano.dados["com_veiculo"], {})
         self.assertEqual(list(a.plano.dados["a_pe"].values()), [["ABC1D23"]])
         a = self.analisar(f"saida {CARLA} placa ABC1D23")
@@ -565,13 +565,13 @@ class TestSemantico(BaseBanco):
         self.assertEqual(e.regra, "RN27")
 
     def test_saida_retroativa_e_futuro(self):
-        a = self.analisar(f"saida {CARLA} sem carro as 09:00")
+        a = self.analisar(f"saida {CARLA} sem veículo as 09:00")
         self.assertIsNone(a.erro)
         self.assertEqual(a.plano.dados["momento"],
                          datetime(2026, 10, 21, 9, 0))
         self.assertNotIn("RN19, RN24", self.estados(a))   # 1 h atrás: normal
         self.agora = AGORA.replace(hour=13, minute=30)    # 4 h 30 atrás
-        a = self.analisar(f"saida {CARLA} sem carro as 09:00")
+        a = self.analisar(f"saida {CARLA} sem veículo as 09:00")
         self.assertEqual(self.estados(a)["RN19, RN24"], AUTORIZACAO)
         self.assertEqual(self.erro(f"saida {CARLA} as 14:00").regra, "RN07")
         self.assertEqual(self.erro(f"saida {CARLA} as 08:00").regra, "RN04")
@@ -610,7 +610,7 @@ class TestSemantico(BaseBanco):
         a = self.analisar(f"editar {BETO} placa NEY4829")
         self.assertEqual(a.plano.dados["dados"]["placas"],
                          ["QWE1E34", "NEY4829"])    # a principal continua
-        self.assertEqual(a.plano.dados["mudou"], ["carros"])
+        self.assertEqual(a.plano.dados["mudou"], ["veículos"])
         a = self.analisar(f"editar {BETO} placa NEY4829 sem placa QWE1E34")
         self.assertEqual(a.plano.dados["dados"]["placas"], ["NEY4829"])
         arvore = analisar_sintatico(analisar_lexico(
@@ -677,7 +677,7 @@ class TestConsultas(BaseBanco):
         r = situacao_da_pessoa(a.plano.dados, mascarar_cpf, self.quando)
         self.assertIn("Carla Souza está no campus desde 08:14", r.texto)
         self.assertIn("CPF ***.533.447-**", r.linhas[0])
-        self.assertIn("Carro ABC1D23 no estacionamento", " ".join(r.linhas))
+        self.assertIn("Veículo ABC1D23 no estacionamento", " ".join(r.linhas))
 
     def test_dentro_e_buscar(self):
         registros = self.banco.listar()

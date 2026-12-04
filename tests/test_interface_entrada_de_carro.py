@@ -49,7 +49,7 @@ class TestEntradaDeCarroOuAPe(BaseInterface):
     def test_de_carro_abre_a_estadia(self):
         self.responder(COM_CARRO)
         self.entrar_pelo_cpf()
-        self.assertEqual(self.perguntas_veiculo, ["Beto vai entrar de carro?"])
+        self.assertEqual(self.perguntas_veiculo, ["Beto vai entrar com o veículo?"])
         self.assertEqual(self.ultima()["placa"], "QWE1234")
         self.assertEqual(self.banco.estadia_aberta(placa="QWE1234")["cpf"], BETO)
 
@@ -81,7 +81,7 @@ class TestEntradaDeCarroOuAPe(BaseInterface):
         self.entrar_pelo_cpf()
         titulo, padrao, botoes = self.vistos[0]
         self.assertEqual(padrao, COM_CARRO)
-        self.assertEqual(botoes["De carro — QWE-1234"], "primario")
+        self.assertEqual(botoes["Com o veículo — QWE-1234"], "primario")
         self.assertEqual(botoes["A pé"], "secundario")
         self.assertEqual(self.ultima()["placa"], "QWE1234")
 
@@ -105,7 +105,7 @@ class TestEntradaDeCarroOuAPe(BaseInterface):
         pessoas.registrar_entrada()                   # leva ao formulário
         self.responder(COM_CARRO)
         self.app.cadastrar()
-        self.assertEqual(self.perguntas_veiculo, ["Beto vai entrar de carro?"])
+        self.assertEqual(self.perguntas_veiculo, ["Beto vai entrar com o veículo?"])
         self.assertIsNotNone(self.banco.estadia_aberta(placa="QWE1234"))
 
     def test_placa_digitada_a_mao_nao_pergunta(self):
@@ -134,7 +134,7 @@ class TestEntradaDeCarroOuAPe(BaseInterface):
         self.perguntas_veiculo.clear()
         self.app.limpar()
         self.app.cpf.insert(0, BETO)                  # volta a pé
-        self.assertIn("O carro QWE-1234 está no estacionamento",
+        self.assertIn("O veículo QWE-1234 está no estacionamento",
                       self.app.lbl_pessoa.cget("text"))
         self.app.cadastrar()
         self.assertEqual(self.perguntas_veiculo, [])
@@ -151,7 +151,7 @@ class TestEntradaDeCarroOuAPe(BaseInterface):
         self.assertEqual(len(self.no_banco()), 3)
 
     def test_de_carro_com_veiculo_desativado_e_recusado(self):
-        self.banco.desativar("placa", "QWE1234", "Carro com restrição",
+        self.banco.desativar("placa", "QWE1234", "Veículo com restrição",
                             "ana.admin")
         self.responder(COM_CARRO)
         self.entrar_pelo_cpf()
@@ -205,7 +205,7 @@ class TestEntradaComVariosCarros(TestEntradaDeCarroOuAPe):
         self.assertNotIn("NEY4829", self.valores)
 
     def test_carro_desativado_escolhido_e_recusado(self):
-        self.banco.desativar("placa", "NEY4829", "Carro com restrição",
+        self.banco.desativar("placa", "NEY4829", "Veículo com restrição",
                              "ana.admin")
         self.responder("NEY4829")
         self.entrar_pelo_cpf()
@@ -217,6 +217,6 @@ class TestEntradaComVariosCarros(TestEntradaDeCarroOuAPe):
         self.app.cpf.insert(0, BETO)
         self.assertEqual(self.app.var_placa.get(), "QWE1234")
         self.assertEqual(self.tela.lbl_dica_placa.cget("text"),
-                         "2 carros no cadastro")
+                         "2 veículos no cadastro")
         self.app.var_placa.set("XYZ9A87")             # digitou outra
         self.assertNotIn("carros", self.tela.lbl_dica_placa.cget("text"))

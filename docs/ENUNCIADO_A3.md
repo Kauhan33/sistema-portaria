@@ -78,7 +78,7 @@ regras no banco e `tests/test_livros.py`, as telas).
 
 | Desafio | No sistema | Teste |
 |---|---|---|
-| **Controle de veículos e placas** | Estadia do carro, até 5 placas por pessoa, lotação, "o veículo só sai com o dono" (RN25 a RN40, RN47) | `tests/test_placas.py`, `tests/test_interface_veiculo.py` |
+| **Controle de veículos e placas** | Estadia do veículo, até 5 placas por pessoa, lotação, "o veículo só sai com o dono" (RN25 a RN40, RN47) | `tests/test_placas.py`, `tests/test_interface_veiculo.py` |
 | **Registro de prestadores de serviços** | Tipo "Prestador de serviço", com empresa e motivo; o filtro mostra as duas colunas (RN48) | `TestTela3Controle.test_prestador_mostra_empresa_e_motivo` |
 | **Registro de ocorrências** | Página **Ocorrências**: categoria, descrição, CPF e placa opcionais; resolver e excluir (RN49); e o **recado de turno** (RF42) | `TestOcorrencias`, `TestOcorrenciasNoBanco`, `TestRecados`, `TestRecadoDeTurno` |
 | **Controle de visitantes autorizados** | Página **Autorizações**: um setor avisa quem vai receber (CPF, nome, empresa, motivo, quem autoriza, validade). Na chegada, o Cadastro reconhece o CPF, preenche os dados e mostra quem autorizou; cada entrada conta como uso (RF39, RN53) | `TestAutorizacoes`, `TestAutorizacoesNaTela` |
@@ -99,7 +99,7 @@ errado, um CPF tem uma autorização em vigor só, e o **Painel** ganhou abas
 
 Na 3.5 o entregador que só deixa a entrega passou a registrar a **encomenda**
 pelo próprio Cadastro (sem cadastrar a pessoa), o histórico da pessoa diz como
-ela entrou e saiu (de carro, a pé ou com o carro de outra pessoa) e a nova
+ela entrou e saiu (de veículo, a pé ou com o veículo de outra pessoa) e a nova
 página **Aparência** deixa cada usuário escolher a cor da barra lateral e dos
 botões, o tema e o tamanho da letra.
 

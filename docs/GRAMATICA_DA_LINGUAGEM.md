@@ -4,11 +4,13 @@
 - a linguagem tem os comandos do CRUD de Pessoas;
 - quando falta um dado, o comando abre o mesmo diálogo do formulário;
 - todos podem ligar o modo didático, que mostra o CPF mascarado;
-- "a pé" se escreve `sem carro`.
+- "a pé" se escreve `sem veiculo` (ou `sem veículo`: o acento não faz
+  diferença). Desde a 3.6.2 a palavra é "veículo"; o `sem carro` de antes
+  continua valendo, como sinônimo.
 
-**Versão 2.5:** uma pessoa pode ter mais de um carro (RN47). O `cadastrar`
-aceita um `placa` por carro e o `editar` ganhou `sem placa X`, que tira um
-carro do cadastro. A gramática continua LL(1): "sem" é a única opção do
+**Versão 2.5:** uma pessoa pode ter mais de um veículo (RN47). O `cadastrar`
+aceita um `placa` por veículo e o `editar` ganhou `sem placa X`, que tira um
+veículo do cadastro. A gramática continua LL(1): "sem" é a única opção do
 `editar` que começa com essa palavra.
 
 **Implementada na versão 2.4** (`portaria/linguagem/`): a seção 8 conta
@@ -20,14 +22,14 @@ esboço de `docs/IDEIAS_NOVAS.md`, seção 2, com o que mudou até a 2.3:
 - bloquear virou desativar e reativar;
 - Pessoas tem cadastro, edição e exclusão;
 - placa antiga;
-- dois carros da mesma pessoa.
+- dois veículos da mesma pessoa.
 
 **Regra de ouro:** o comando é só outra porta de entrada. Ele é traduzido para
 o mesmo registro que o formulário monta e passa pelas mesmas funções:
 `validacao`, `horarios` e `Banco`, com as mesmas regras RN01 a RN45. Quando o
 formulário abriria um diálogo, o comando abre o mesmo diálogo, por exemplo:
-- "De carro ou a pé?";
-- "Com qual carro está saindo?";
+- "Com o veículo ou a pé?";
+- "Com qual veículo está saindo?";
 - a autorização do administrador.
 
 ## 1. Comandos
@@ -38,17 +40,17 @@ Excluir), além das consultas da guarita.
 | Comando | Exemplo | Faz | Quem |
 |---|---|---|---|
 | `entrada` | `entrada 529.982.247-25 aluno placa ABC1D23` | Registra a entrada (Criar visita) | todos |
-| `saida` | `saida 52998224725` · `saida placa ABC1D23` · `saida 52998224725 sem carro` | Registra a saída da pessoa ou do carro | todos |
+| `saida` | `saida 52998224725` · `saida placa ABC1D23` · `saida 52998224725 sem veiculo` | Registra a saída da pessoa ou do veículo | todos |
 | *(implícito)* | `52998224725` · `ABC1D23` | Só o CPF ou só a placa equivale a `saida`, como na Saída rápida de hoje | todos |
 | `cadastrar` | `cadastrar 111.444.777-35 prestador nome "Bruno Almeida" cel 31987651234 empresa "Alfa Ltda"` | Nova pessoa, sem entrada (RN41, o "Cadastrar" do enunciado) | todos |
-| `editar` | `editar 11144477735 cel 31999990000 tipo professor` · `editar 11144477735 placa NEY4829 sem placa ABC1D23` | Muda nome, celular ou tipo; inclui (`placa`) ou tira (`sem placa`) carros (RN47, 2.5) | todos |
+| `editar` | `editar 11144477735 cel 31999990000 tipo professor` · `editar 11144477735 placa NEY4829 sem placa ABC1D23` | Muda nome, celular ou tipo; inclui (`placa`) ou tira (`sem placa`) veículos (RN47, 2.5) | todos |
 | `excluir` | `excluir 11144477735` | Exclui o cadastro de quem nunca teve visita (RN42) | admin |
 | `desativar` | `desativar 11144477735 motivo "agressão ao porteiro"` · `desativar placa ABC1D23 motivo "..."` | Pessoa ou veículo desativado não entra (RN12) | admin |
 | `reativar` | `reativar 11144477735` · `reativar placa ABC1D23` | Encerra a desativação (RN12) | admin |
-| `situacao` | `situacao 52998224725` · `situacao placa ABC1D23` | Ficha resumida: dentro ou fora, desde quando, carro, desativado | todos |
+| `situacao` | `situacao 52998224725` · `situacao placa ABC1D23` | Ficha resumida: dentro ou fora, desde quando, veículo, desativado | todos |
 | `dentro` | `dentro` · `dentro visitante` | Quem está no campus agora (pode filtrar por tipo) | todos |
 | `buscar` | `buscar maria visitante semana` · `buscar ABC1D23 de 01/10/2026 ate 15/10/2026` | Procura no histórico | todos |
-| `pendentes` | `pendentes` | Saídas pendentes, tempo excedido e carros com o dono fora | todos |
+| `pendentes` | `pendentes` | Saídas pendentes, tempo excedido e veículos com o dono fora | todos |
 | `ajuda` | `ajuda` · `ajuda entrada` | Mostra a gramática, gerada da própria tabela de palavras | todos |
 
 A linguagem aceita maiúsculas e minúsculas, com ou sem acento: `saída`,
@@ -59,7 +61,7 @@ A linguagem aceita maiúsculas e minúsculas, com ou sem acento: `saída`,
 | Token | Padrão | Exemplos |
 |---|---|---|
 | `COMANDO` | entrada, saida, cadastrar, editar, excluir, desativar, reativar, situacao, dentro, buscar, pendentes, ajuda | `entrada`, `Saída` |
-| `PALAVRA_CHAVE` | placa, nome, cel, tipo, motivo, sem, carro, as, em, de, ate | `placa`, `até` |
+| `PALAVRA_CHAVE` | placa, nome, cel, tipo, motivo, sem, veículo, as, em, de, ate | `placa`, `até` |
 | `TIPO` | aluno, professor, funcionario, visitante, entregador, prestador (e plurais) | `prestador` = Prestador de serviço |
 | `PERIODO` | hoje, ontem, semana, mes | `semana` |
 | `CPF` | `\d{3}\.\d{3}\.\d{3}-\d{2}` | `529.982.247-25` |
@@ -86,7 +88,7 @@ comando    = entrada | saida | implicito | cadastrar | editar | excluir
 
 entrada    = "entrada" cpf [ TIPO ] { opcao_ent } ;
 opcao_ent  = "placa" PLACA
-           | "sem" "carro"                 (* a pé, mesmo com placa cadastrada *)
+           | "sem" "veiculo"               (* a pé, mesmo com placa cadastrada *)
            | "nome" TEXTO
            | "cel" NUMERO
            | "empresa" TEXTO
@@ -95,18 +97,18 @@ opcao_ent  = "placa" PLACA
            | "em" DATA HORA ;              (* lançamento retroativo, RN24 *)
 
 saida      = "saida" alvo { opcao_sai } ;
-opcao_sai  = "placa" PLACA                 (* com qual carro, RN40 *)
-           | "sem" "carro"                 (* sai a pé, o carro fica *)
+opcao_sai  = "placa" PLACA                 (* com qual veículo, RN40 *)
+           | "sem" "veiculo"               (* sai a pé, o veículo fica *)
            | "as" HORA ;
 implicito  = cpf | PLACA ;                 (* = saida *)
 
 cadastrar  = "cadastrar" cpf TIPO "nome" TEXTO "cel" NUMERO
              [ "empresa" TEXTO ]           (* só o prestador, RN48 *)
-             { "placa" PLACA } ;           (* até 5 carros, RN47 *)
+             { "placa" PLACA } ;           (* até 5 veículos, RN47 *)
 editar     = "editar" cpf campo { campo } ;
 campo      = "nome" TEXTO | "cel" NUMERO | "tipo" TIPO | "empresa" TEXTO
-           | "placa" PLACA                 (* inclui o carro, RN47 *)
-           | "sem" "placa" PLACA ;         (* tira o carro do cadastro *)
+           | "placa" PLACA                 (* inclui o veículo, RN47 *)
+           | "sem" "placa" PLACA ;         (* tira o veículo do cadastro *)
 excluir    = "excluir" cpf ;
 
 desativar  = "desativar" alvo "motivo" TEXTO ;
@@ -206,21 +208,21 @@ dizer entrada? (Tab corrige)") e a dica.
 - `semana` = os últimos 7 dias (hoje e os 6 anteriores); `mes` = os
   últimos 30 dias; `ontem` = só ontem; `de DATA` sem `ate` vai até hoje.
 - Opções que não combinam são erro semântico, como as repetidas: `placa` com
-  `sem carro`, `as` com `em`.
-- Na saída pela placa (`saida placa X` ou só `X`) só sai o carro (RN27):
-  as opções `placa`, `sem carro` e `as` valem só na saída pelo CPF.
-- `saida CPF placa X`: X é um carro da pessoa (RN40) ou um que ela pode
+  `sem veiculo`, `as` com `em`.
+- Na saída pela placa (`saida placa X` ou só `X`) só sai o veículo (RN27):
+  as opções `placa`, `sem veiculo` e `as` valem só na saída pelo CPF.
+- `saida CPF placa X`: X é um veículo da pessoa (RN40) ou um que ela pode
   retirar (RN35); `saida CPF as HORA` é uma saída de hoje num horário que
   já passou, com a regra do retroativo (RN24), como na correção.
-- `entrada` de quem tem placa no cadastro, sem `placa` nem `sem carro`:
-  abre a pergunta "Vai entrar de carro?" (RN34); "Com outro carro" pede
-  para escrever `placa`. Se o carro dela já está no estacionamento, a
+- `entrada` de quem tem placa no cadastro, sem `placa` nem `sem veiculo`:
+  abre a pergunta "Vai entrar com o veículo?" (RN34); "Com outro veículo" pede
+  para escrever `placa`. Se o veículo dela já está no estacionamento, a
   entrada é a pé, como no formulário.
 - `editar` muda nome, celular e tipo. Na 2.5 (RN47), `placa X` inclui o
-  carro X no cadastro (a principal continua a mesma) e `sem placa X` tira;
+  veículo X no cadastro (a principal continua a mesma) e `sem placa X` tira;
   os dois podem se repetir no mesmo comando (`placa` e `sem placa` do mesmo
-  carro juntos é erro semântico). O `cadastrar` aceita um `placa` por
-  carro, até 5; a primeira é a principal.
+  veículo juntos é erro semântico). O `cadastrar` aceita um `placa` por
+  veículo, até 5; a primeira é a principal.
 - Tipo diferente do cadastro é um **aviso**: o programa pergunta
   "Registrar como Prestador de serviço?" e, com Não, nada é gravado.
 - Excluir e reativar pedem a mesma confirmação dos diálogos de Pessoas.

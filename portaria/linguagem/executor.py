@@ -99,7 +99,7 @@ class Executor:
         if texto:
             return Resposta(SUCESSO, texto)
         if outro_carro:
-            return Resposta(INFO, "Escreva a placa do outro carro: entrada "
+            return Resposta(INFO, "Escreva a placa do outro veículo: entrada "
                                   f"{self.app.exibir_cpf(registro['cpf'])} "
                                   "placa ABC1D23")
         return Resposta(CANCELADO, NADA_GRAVADO)
@@ -264,12 +264,12 @@ def situacao_da_pessoa(d, exibir_cpf, quando):
     else:
         texto = f"{pessoa['nome']} está fora do campus (nunca veio)"
     for e in d["carros"]:
-        linhas.append(f"Carro {formatar_placa(e['placa'])} no estacionamento "
+        linhas.append(f"Veículo {formatar_placa(e['placa'])} no estacionamento "
                       f"desde {quando(e['entrada'])}")
     placas = pessoa.get("placas") or ([pessoa["placa"]] if pessoa["placa"]
                                       else [])
     if len(placas) > 1:                                         # RN47
-        linhas.append(f"{len(placas)} carros no cadastro: "
+        linhas.append(f"{len(placas)} veículos no cadastro: "
                       + ", ".join(formatar_placa(p) for p in placas))
     elif placas and not d["carros"]:
         linhas.append(f"Placa no cadastro: {formatar_placa(placas[0])}")
@@ -285,11 +285,11 @@ def situacao_do_veiculo(d, quando):
     placa, estadia = formatar_placa(d["placa"]), d["estadia"]
     desativacao = d["desativacao"]
     if estadia is None:
-        texto = f"O carro {placa} não está no estacionamento"
+        texto = f"O veículo {placa} não está no estacionamento"
     else:
         dono = ("o dono está no campus" if estadia["responsavel_dentro"]
                 else "o dono está FORA do campus")
-        texto = (f"O carro {placa} está no estacionamento desde "
+        texto = (f"O veículo {placa} está no estacionamento desde "
                  f"{quando(estadia['entrada'])} ({estadia['nome']}; {dono})")
     linhas = []
     if desativacao:
@@ -356,11 +356,11 @@ def pendencias(config, registros, estadias, agora, quando):
         situacao = horarios.situacao_veiculo(config, e, agora)
         if situacao in (horarios.DONO_FORA, horarios.VEICULO_PENDENTE):
             contagem[situacao] = contagem.get(situacao, 0) + 1
-            linhas.append(f"{situacao}: carro {formatar_placa(e['placa'])} "
+            linhas.append(f"{situacao}: veículo {formatar_placa(e['placa'])} "
                           f"de {e['nome']} (desde {quando(e['entrada'])})")
     if not linhas:
         return Resposta(INFO, "Nenhuma pendência: ninguém com tempo "
-                              "excedido, saída pendente ou carro sem o dono.")
+                              "excedido, saída pendente ou veículo sem o dono.")
     resumo = ", ".join(f"{n} {s.lower()}" for s, n in contagem.items())
     return Resposta(AVISO, f"Pendências: {resumo}.", _cortar(linhas))
 

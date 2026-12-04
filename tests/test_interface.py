@@ -617,7 +617,7 @@ class TestTelaPequena(BaseInterface):
         tela = self.app.tela_cadastro
         self.assertTrue(tela.faixa_pendentes.winfo_ismapped())
         self.assertGreaterEqual(self.linhas_visiveis(), 4)
-        tela.avisar("Saída de Bruno registrada às 23:10 (a pé; o carro "
+        tela.avisar("Saída de Bruno registrada às 23:10 (a pé; o veículo "
                     "QWE-1D23 fica no estacionamento).", desfazer=[1])
         self.janela.update()
         self.assertFalse(tela.lbl_status.winfo_ismapped())  # não disputa
@@ -1790,7 +1790,7 @@ class TestVariasPlacas(TestAbaPessoas):
         self.aba.escolher_carro("NEY4829")
         dialogo = self.aba.desativar_veiculo()
         self.assertEqual(dialogo.valor_fixo, "NEY4829")
-        dialogo.motivo.insert(0, "Carro vendido, não é mais dela")
+        dialogo.motivo.insert(0, "Veículo vendido, não é mais dela")
         dialogo.salvar()
         self.assertEqual([d["valor"] for d in self.banco.listar_desativacoes()],
                          ["NEY4829"])
@@ -2141,7 +2141,7 @@ class TestSaidaRapida(BaseInterface):
         self.responder_veiculo = None                  # Cancelar
         self.digitar("qwe-1234")
         self.assertEqual(self.perguntas_veiculo[0],
-                         "Beto saiu junto com o carro?")
+                         "Beto saiu junto com o veículo?")
         self.assertIsNotNone(self.banco.estadia_aberta(placa="QWE1234"))
         self.responder_veiculo = "principal"           # "Saiu junto"
         self.digitar("qwe-1234")
@@ -2253,7 +2253,7 @@ class TestEstadiaDeVeiculo(BaseInterface):
         self.app.cadastrar()
         titulo, texto = self.msg.showerror.call_args[0]
         self.assertEqual(titulo, "Veículo no estacionamento")
-        self.assertIn("O carro ABC-1234 já está no estacionamento desde 10:00",
+        self.assertIn("O veículo ABC-1234 já está no estacionamento desde 10:00",
                       texto)
         self.assertEqual(len(self.no_banco()), 1)
 
@@ -2263,21 +2263,21 @@ class TestEstadiaDeVeiculo(BaseInterface):
                          "Saiu com o veículo ABC-1234?")
         self.assertTrue(self.banco.buscar(self.visita)["saida"])
         self.assertIsNone(self.estadia())
-        self.assertIn("(saiu de carro)", self.app.lbl_aviso.cget("text"))
+        self.assertIn("(saiu com o veículo)", self.app.lbl_aviso.cget("text"))
         self.assertIn(("paulo", "Saída de veículo"), self.acoes())
 
     def test_saiu_a_pe_volta_a_pe_e_sai_de_carro(self):
         self.sair_pelo_cpf("a_pe")
         self.assertTrue(self.banco.buscar(self.visita)["saida"])
         self.assertIsNotNone(self.estadia())                 # o carro fica
-        self.assertIn("a pé; o carro ABC-1234 fica", self.app.lbl_aviso.cget("text"))
+        self.assertIn("a pé; o veículo ABC-1234 fica", self.app.lbl_aviso.cget("text"))
         linha = self.tela.tabela_veiculos.item(str(self.estadia()["id"]))
         self.assertEqual(linha["values"][-1], "Saiu")
         # volta (só o CPF): faixa do carro e entrada a pé
         self.agora = AGORA + timedelta(hours=1)
         self.app.limpar()
         self.app.cpf.insert(0, self.CPF)
-        self.assertIn("O carro ABC-1234 está no estacionamento desde 10:00",
+        self.assertIn("O veículo ABC-1234 está no estacionamento desde 10:00",
                       self.app.lbl_pessoa.cget("text"))
         self.assertEqual(self.app.var_placa.get(), "")       # não preencheu
         self.app.cadastrar()
@@ -2308,7 +2308,7 @@ class TestEstadiaDeVeiculo(BaseInterface):
         self.assertTrue(dialogo.pede_senha)
         self.assertIn("Veículo saiu sem o dono: ABC-1234", dialogo.regras[0])
         self.assertIsNone(self.estadia())
-        self.assertIn("Saída do carro ABC-1234", self.app.lbl_aviso.cget("text"))
+        self.assertIn("Saída do veículo ABC-1234", self.app.lbl_aviso.cget("text"))
         self.assertIn("liberada por ana.admin", self.app.lbl_aviso.cget("text"))
         self.assertIn(("ana.admin", "Veículo saiu sem o dono"), self.acoes())
         self.app.desfazer_saida()                            # Desfazer
@@ -2373,7 +2373,7 @@ class TestEstadiaDeVeiculo(BaseInterface):
     def test_dono_no_campus_saindo_junto_nao_pede_senha(self):
         self.responder_veiculo = "principal"                 # saiu junto
         self.sair_pela_placa("ABC1234")
-        self.assertEqual(self.perguntas_veiculo, ["Ana saiu junto com o carro?"])
+        self.assertEqual(self.perguntas_veiculo, ["Ana saiu junto com o veículo?"])
         self.assertEqual(self.autorizacoes, [])
         self.assertIsNone(self.estadia())
         self.assertTrue(self.banco.buscar(self.visita)["saida"])
@@ -2405,7 +2405,7 @@ class TestEstadiaDeVeiculo(BaseInterface):
         self.sair_pelo_cpf("a_pe")
         self.app.limpar()
         self.app.cpf.insert(0, self.CPF)
-        self.assertIn("Na saída, Ana pode sair com o carro",
+        self.assertIn("Na saída, Ana pode sair com ele (\"Saiu com o veículo\")",
                       self.app.lbl_pessoa.cget("text"))
 
     def test_veiculo_pendente_depois_do_fechamento(self):
@@ -2439,7 +2439,7 @@ class TestEstadiaDeVeiculo(BaseInterface):
         self.tela.campo_saida_rapida.insert(0, self.CPF)
         self.tela.saida_rapida()
         self.assertEqual(self.perguntas_veiculo[-1],
-                         "Com qual carro Ana está saindo?")
+                         "Com qual veículo Ana está saindo?")
         self.assertTrue(self.banco.buscar(volta)["saida"])
         self.assertIsNone(self.banco.estadia_aberta(placa="XYZ9A87"))
         self.assertIsNotNone(self.estadia())               # ABC-1234 fica
@@ -2453,7 +2453,7 @@ class TestEstadiaDeVeiculo(BaseInterface):
         self.tela.campo_saida_rapida.insert(0, self.CPF)
         self.tela.saida_rapida()
         self.assertEqual(self.perguntas_veiculo[-1],
-                         "Com qual carro Ana está saindo?")
+                         "Com qual veículo Ana está saindo?")
         self.assertIsNone(self.estadia())                  # saiu com o ABC
         self.assertIsNotNone(self.banco.estadia_aberta(placa="XYZ9A87"))
 
@@ -2479,7 +2479,7 @@ class TestExcluirVisitaComCarro(BaseInterface):
         self.app.tabela.selection_set(str(visita))
         self.app.excluir_selecionado()
         texto = self.msg.askyesno.call_args[0][1]
-        self.assertIn("O carro ABC-1234 dessa visita continua no "
+        self.assertIn("O veículo ABC-1234 dessa visita continua no "
                       "estacionamento", texto)
         self.assertEqual(self.no_banco(), [])
         self.assertIsNotNone(self.banco.estadia_aberta(placa="ABC1234"))
@@ -2499,7 +2499,7 @@ class TestVeiculoNoEncerramento(BaseInterface):
         self.assertIn("1 saída pendente e 1 veículo pendente",
                       faixa.lbl.cget("text"))
         faixa.comando()                                      # Encerrar o dia
-        self.assertIn("o carro está lá", self.msg.askyesno.call_args[0][1])
+        self.assertIn("o veículo está lá", self.msg.askyesno.call_args[0][1])
         self.assertTrue(self.no_banco()[0]["saida"])
         self.assertIsNotNone(self.banco.estadia_aberta(placa="ABC1234"))
         self.app.ir_para(self.app.aba_dash)

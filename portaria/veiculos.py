@@ -38,7 +38,7 @@ FORMATO_DIA = "%d/%m/%Y"
 MAXIMO_VAGAS = 9999              # 4 dígitos (RN37)
 MAXIMO_CARROS_POR_PESSOA = 2     # RN40: o terceiro só com a senha
 DONO_PRECISA_ESTAR = ("O dono precisa estar no campus: o porteiro só cadastra "
-                      "quem pode retirar o carro com o dono presente.")
+                      "quem pode retirar o veículo com o dono presente.")
 SEM_PRAZO = "sem prazo (até remover)"
 
 
@@ -60,7 +60,7 @@ def conferir_autorizado(placa, dono_cpf, cpf, nome, valido_ate, hoje):
     if not cpf_valido(cpf or ""):
         return False, mensagem_cpf(cpf)
     if cpf == dono_cpf:
-        return False, "O dono já pode sair com o próprio carro."
+        return False, "O dono já pode sair com o próprio veículo."
     ok, msg = checar_tamanho("Nome completo", nome or "", MAXIMO_NOME)
     if not ok:
         return False, msg
@@ -149,7 +149,7 @@ def pode_levar(autorizado, dia, visita_a_pe, cpf_desativado):
     (ou None se a pessoa não está na lista daquela placa).
     """
     if autorizado is None:
-        return False, "não está na lista de quem pode retirar este carro"
+        return False, "não está na lista de quem pode retirar este veículo"
     if not autorizado.get("ativo", True):
         return False, "a autorização foi removida"
     if not autorizacao_vale(autorizado, dia):
@@ -222,7 +222,7 @@ def aviso_outro_carro(nome, carros):
     if len(carros) == 1:
         placa, desde = carros[0]
         return f"{primeiro} já tem o {placa} no estacionamento desde {desde}"
-    return f"{primeiro} já tem {len(carros)} carros no estacionamento"
+    return f"{primeiro} já tem {len(carros)} veículos no estacionamento"
 
 
 def ordem_dos_carros(estadias, id_visita):

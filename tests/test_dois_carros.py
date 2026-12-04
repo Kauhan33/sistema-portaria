@@ -40,7 +40,7 @@ class TestRegrasPuras(unittest.TestCase):
             "Carla já tem o BRA2E19 no estacionamento desde 08:20")
         self.assertEqual(veiculos.aviso_outro_carro(
             "Carla Nogueira", [("BRA2E19", "08:20"), ("ABC-1234", "09:00")]),
-            "Carla já tem 2 carros no estacionamento")
+            "Carla já tem 2 veículos no estacionamento")
 
     def test_o_carro_da_visita_vem_primeiro(self):
         antigo = {"id": 1, "registro_id": 10, "entrada": "21/10/2026 08:00"}
@@ -128,7 +128,7 @@ class TestDoisCarrosNoBanco(BaseDoisCarrosNoBanco):
             with self.subTest(extra=list(extra)):
                 with self.assertRaises(dados.ErroDados) as erro:
                     self.terceiro(**extra)
-                self.assertIn("2 carros" if not extra else "incorretos",
+                self.assertIn("2 veículos" if not extra else "incorretos",
                               str(erro.exception))
         self.assertEqual(self.abertos(), ["ABC1234", "XYZ9A87"])
         self.assertEqual(len(self.banco.listar()), 2)
@@ -162,7 +162,7 @@ class TestDoisCarrosNoBanco(BaseDoisCarrosNoBanco):
         evento = next(e for e in self.banco.listar_eventos()
                       if e["acao"] == dados.CARRO_JA_SAIU)
         linha = excecoes.ler_excecao(dict(evento, nome="", cpf=""))
-        self.assertEqual(linha["tipos"], ["Carro que já tinha saído"])
+        self.assertEqual(linha["tipos"], ["Veículo que já tinha saído"])
         self.assertEqual(linha["autorizou"], "ana")
         self.assertEqual(linha["operava"], "paulo")
 
@@ -276,10 +276,10 @@ class TestDoisCarrosNaTela(BaseInterface):
         self.responder_veiculo = responder
         self.saida_rapida(ANA)
         titulo, botoes = vistos[0]
-        self.assertEqual(titulo, "Com qual carro Ana está saindo?")
+        self.assertEqual(titulo, "Com qual veículo Ana está saindo?")
         self.assertEqual(botoes, ["XYZ9A87 — desde 11:00",
                                   "ABC-1234 — desde 10:00",
-                                  "A pé — os carros ficam"])
+                                  "A pé — os veículos ficam"])
         self.assertEqual(len(vistos), 1)              # uma pergunta só
         self.assertEqual(self.abertos(), ["ABC1234"])  # saiu com o da visita
 
@@ -288,7 +288,7 @@ class TestDoisCarrosNaTela(BaseInterface):
         self.responder_veiculo = A_PE
         self.saida_rapida(ANA)
         self.assertEqual(self.abertos(), ["ABC1234", "XYZ9A87"])
-        self.assertIn("os carros XYZ9A87, ABC-1234 ficam",
+        self.assertIn("os veículos XYZ9A87, ABC-1234 ficam",
                       self.tela.lbl_aviso.cget("text"))
 
     def test_desfazer_devolve_o_carro_escolhido(self):
@@ -305,7 +305,7 @@ class TestDoisCarrosNaTela(BaseInterface):
         self.perguntas_veiculo.clear()
         self.responder_veiculo = "principal"          # saiu junto
         self.saida_rapida("ABC1234")
-        self.assertEqual(self.perguntas_veiculo, ["Ana saiu junto com o carro?"])
+        self.assertEqual(self.perguntas_veiculo, ["Ana saiu junto com o veículo?"])
         self.assertEqual(self.abertos(), ["XYZ9A87"])
 
 

@@ -10,7 +10,7 @@ maiúsculas e minúsculas, com ou sem acento, e os tipos no plural.
 Os tokens (docs/GRAMATICA_DA_LINGUAGEM.md, seção 2):
 
     COMANDO        entrada, saida, cadastrar ... (COMANDOS)
-    PALAVRA_CHAVE  placa, nome, cel, tipo, motivo, sem, carro, as, em, de, ate
+    PALAVRA_CHAVE  placa, nome, cel, tipo, motivo, sem, veiculo (ou carro), as, em, de, ate
     TIPO           aluno, professor ... e os plurais (TIPOS)
     PERIODO        hoje, ontem, semana, mes
     CPF            529.982.247-25 (com a pontuação; sem ela é um NUMERO)
@@ -54,9 +54,11 @@ TIPOS_DE_TOKEN = (COMANDO, PALAVRA_CHAVE, TIPO, PERIODO, CPF, NUMERO, PLACA,
 # ------------------------------------------------------------------
 COMANDOS = ("entrada", "saida", "cadastrar", "editar", "excluir", "desativar",
             "reativar", "situacao", "dentro", "buscar", "pendentes", "ajuda")
-PALAVRAS_CHAVE = ("placa", "nome", "cel", "tipo", "motivo", "sem", "carro",
+PALAVRAS_CHAVE = ("placa", "nome", "cel", "tipo", "motivo", "sem", "veiculo",
                   "as", "em", "de", "ate", "empresa")
 PERIODOS = ("hoje", "ontem", "semana", "mes")
+# 3.6.2: "sem veiculo" (a pé); "sem carro", de antes, continua valendo
+SINONIMOS = {"carro": "veiculo"}
 # palavra (singular) -> o tipo de acesso como está em validacao.TIPOS_ACESSO
 TIPOS = {"aluno": "Aluno", "professor": "Professor",
          "funcionario": "Funcionário", "visitante": "Visitante",
@@ -159,7 +161,7 @@ def _erro(mensagem, coluna, tamanho=1, dica=""):
 
 def _palavra(lexema, coluna):
     """Uma palavra: comando, palavra-chave, tipo, período ou PALAVRA."""
-    chave = sem_acento(lexema)
+    chave = SINONIMOS.get(sem_acento(lexema), sem_acento(lexema))
     if chave in COMANDOS:
         return Token(COMANDO, lexema, coluna, chave)
     if chave in PALAVRAS_CHAVE:

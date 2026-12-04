@@ -280,7 +280,7 @@ class TestSaidaRapidaContinua(BaseComando):
     def test_so_a_placa_tira_o_carro(self):
         self.comando("qwe-1234")
         self.assertEqual(self.perguntas_veiculo,
-                         ["Beto saiu junto com o carro?"])
+                         ["Beto saiu junto com o veículo?"])
         self.assertIsNone(self.banco.estadia_aberta(placa="QWE1234"))
 
 
@@ -442,7 +442,7 @@ class TestComandoAbreOsDialogos(BaseComando):
         "placa" nem "sem carro": o comando abre a mesma pergunta."""
         self.banco.inserir(dict(VISITA_ANTIGA))
         self.comando(f"entrada {BETO}")
-        self.assertEqual(self.perguntas_veiculo, ["Beto vai entrar de carro?"])
+        self.assertEqual(self.perguntas_veiculo, ["Beto vai entrar com o veículo?"])
         self.assertEqual(self.no_banco()[-1]["placa"], "QWE1234")
         self.assertIn("Registro cadastrado com sucesso!", self.resposta())
 
@@ -458,8 +458,8 @@ class TestComandoAbreOsDialogos(BaseComando):
         self.responder_veiculo = A_PE
         self.comando(BETO)
         self.assertEqual(self.perguntas_veiculo,
-                         ["Com qual carro Beto está saindo?"])
-        self.assertIn("os carros", self.resposta())
+                         ["Com qual veículo Beto está saindo?"])
+        self.assertIn("os veículos", self.resposta())
 
     def test_autorizacao_do_administrador(self):
         """CT-66 | RN24 | positivo | lançamento de um dia que já fechou: o
@@ -482,13 +482,13 @@ class TestComandoAbreOsDialogos(BaseComando):
         self.banco.inserir(dict(VISITA_ANTIGA))
         self.msg.askyesno.return_value = False
         self.comando(f'entrada {BETO} prestador empresa "Alfa Ltda" '
-                     'motivo "Manutenção" sem carro')
+                     'motivo "Manutenção" sem veículo')
         titulo = self.msg.askyesno.call_args[0][0]
         self.assertEqual(titulo, "Tipo diferente do cadastro")
         self.assertEqual(len(self.no_banco()), 1)
         self.msg.askyesno.return_value = True
         self.comando(f'entrada {BETO} prestador empresa "Alfa Ltda" '
-                     'motivo "Manutenção" sem carro')
+                     'motivo "Manutenção" sem veículo')
         self.assertEqual(self.no_banco()[-1]["tipo"], "Prestador de serviço")
 
     def test_desativado_vai_ao_historico(self):
@@ -496,7 +496,7 @@ class TestComandoAbreOsDialogos(BaseComando):
         do formulário."""
         self.banco.inserir(dict(VISITA_ANTIGA))
         self.banco.desativar("cpf", BETO, "agressão ao porteiro", "ana.admin")
-        self.comando(f"entrada {BETO} sem carro")
+        self.comando(f"entrada {BETO} sem veículo")
         self.assertIn("RN12", self.resposta())
         self.assertIn(("ana.admin", dados.ENTRADA_RECUSADA), self.acoes())
 
@@ -553,7 +553,7 @@ class TestExecucaoIgualAoFormulario(BaseComando):
         self.app.cadastrar()
         self.comando(f"entrada {BETO}", self.app2)
         self.assertEqual(self.perguntas_veiculo,
-                         ["Beto vai entrar de carro?"] * 2)
+                         ["Beto vai entrar com o veículo?"] * 2)
         self.comparar()
 
     def test_saida_a_pe(self):
@@ -563,9 +563,9 @@ class TestExecucaoIgualAoFormulario(BaseComando):
         self.responder_veiculo = A_PE
         self.app.tabela.selection_set(self.app.tabela.get_children()[0])
         self.app.registrar_saida()
-        self.comando(f"saida {BETO} sem carro", self.app2)
+        self.comando(f"saida {BETO} sem veículo", self.app2)
         self.assertEqual(len(self.perguntas_veiculo), 1)  # o comando já disse
-        self.assertIn("o carro QWE-1234 fica", self.resposta(self.app2))
+        self.assertIn("o veículo QWE-1234 fica", self.resposta(self.app2))
         self.comparar()
 
     def test_retroativo_com_autorizacao(self):
@@ -642,7 +642,7 @@ class TestExecucaoIgualAoFormulario(BaseComando):
         self.assertEqual(self.banco2.buscar_pessoa(NOVO)["placas"],
                          ["ABC1D23", "QWE1E34"])
         self.comando(f"situacao {NOVO}", self.app2)
-        self.assertIn("2 carros no cadastro: ABC1D23, QWE1E34",
+        self.assertIn("2 veículos no cadastro: ABC1D23, QWE1E34",
                       self.app2.tela_cadastro.comando.console.conteudo())
 
     def test_cadastrar_atualiza_a_pagina_pessoas(self):

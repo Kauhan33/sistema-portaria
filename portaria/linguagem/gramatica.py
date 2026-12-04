@@ -25,7 +25,7 @@ comando    = entrada | saida | implicito | cadastrar | editar | excluir
 
 entrada    = "entrada" cpf [ TIPO ] { opcao_ent } ;
 opcao_ent  = "placa" PLACA
-           | "sem" "carro"                 (* a pé, mesmo com placa cadastrada *)
+           | "sem" "veiculo"               (* a pé, mesmo com placa cadastrada *)
            | "nome" TEXTO
            | "cel" NUMERO
            | "empresa" TEXTO
@@ -34,18 +34,18 @@ opcao_ent  = "placa" PLACA
            | "em" DATA HORA ;              (* lançamento retroativo, RN24 *)
 
 saida      = "saida" alvo { opcao_sai } ;
-opcao_sai  = "placa" PLACA                 (* com qual carro, RN40 *)
-           | "sem" "carro"                 (* sai a pé, o carro fica *)
+opcao_sai  = "placa" PLACA                 (* com qual veículo, RN40 *)
+           | "sem" "veiculo"               (* sai a pé, o veículo fica *)
            | "as" HORA ;
 implicito  = cpf | PLACA ;                 (* = saida *)
 
 cadastrar  = "cadastrar" cpf TIPO "nome" TEXTO "cel" NUMERO
              [ "empresa" TEXTO ]           (* só o prestador, RN48 *)
-             { "placa" PLACA } ;           (* até 5 carros, RN47 *)
+             { "placa" PLACA } ;           (* até 5 veículos, RN47 *)
 editar     = "editar" cpf campo { campo } ;
 campo      = "nome" TEXTO | "cel" NUMERO | "tipo" TIPO | "empresa" TEXTO
-           | "placa" PLACA                 (* inclui o carro, RN47 *)
-           | "sem" "placa" PLACA ;         (* tira o carro do cadastro *)
+           | "placa" PLACA                 (* inclui o veículo, RN47 *)
+           | "sem" "placa" PLACA ;         (* tira o veículo do cadastro *)
 excluir    = "excluir" cpf ;
 
 desativar  = "desativar" alvo "motivo" TEXTO ;
@@ -66,7 +66,7 @@ cpf        = CPF | NUMERO ;
 EXEMPLOS = {
     "entrada": 'entrada 529.982.247-25 aluno placa ABC1D23',
     "saida": "saida 52998224725 · saida placa ABC1D23 · "
-             "saida 52998224725 sem carro",
+             "saida 52998224725 sem veículo",
     "cadastrar": 'cadastrar 111.444.777-35 prestador nome "Bruno Almeida" '
                  'cel 31987651234 empresa "Alfa Ltda"',
     "editar": "editar 11144477735 cel 31999990000 tipo professor · "
@@ -83,16 +83,16 @@ EXEMPLOS = {
 }
 FAZ = {
     "entrada": "Registra a entrada (Criar visita)",
-    "saida": "Registra a saída da pessoa ou do carro",
+    "saida": "Registra a saída da pessoa ou do veículo",
     "cadastrar": "Nova pessoa, sem entrada (RN41)",
-    "editar": "Muda nome, telefone, tipo ou empresa; inclui ou tira carros",
+    "editar": "Muda nome, telefone, tipo ou empresa; inclui ou tira veículos",
     "excluir": "Exclui o cadastro de quem nunca teve visita (RN42, admin)",
     "desativar": "Pessoa ou veículo desativado não entra (RN12, admin)",
     "reativar": "Encerra a desativação (RN12, admin)",
-    "situacao": "Ficha resumida: dentro ou fora, carro, desativado",
+    "situacao": "Ficha resumida: dentro ou fora, veículo, desativado",
     "dentro": "Quem está dentro agora (pode filtrar por tipo)",
     "buscar": "Procura no histórico",
-    "pendentes": "Saídas pendentes, tempo excedido e carros com o dono fora",
+    "pendentes": "Saídas pendentes, tempo excedido e veículos com o dono fora",
     "ajuda": "Mostra a gramática (esta tabela)",
 }
 SO_ADMIN = ("excluir", "desativar", "reativar")

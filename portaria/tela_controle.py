@@ -413,7 +413,7 @@ class ControleMixin:
         if self.lista == LISTAS[1]:
             status = (plural(len(self.veiculos), "veículo", "veículos")
                       + " no estacionamento  ·  duplo clique registra a saída "
-                        "do carro")
+                        "do veículo")
         elif getattr(self, "_encontrados", None) is not None:
             n = self._encontrados
             status = plural(n, "registro encontrado",
@@ -530,7 +530,7 @@ class ControleMixin:
             texto += (" Registre a saída ou chame um administrador para "
                       "encerrar o dia.")
         elif carros and not pendentes:
-            texto += " Registre a saída do carro pela placa."
+            texto += " Registre a saída do veículo pela placa."
         acao, comando = None, None
         if pendentes and admin:
             acao, comando = "Encerrar o dia", self.encerrar_dia
@@ -635,7 +635,7 @@ class ControleMixin:
         aviso_carros = ("" if not carros else
                         "\n\n" + plural(len(carros), "veículo continua",
                                          "veículos continuam")
-                        + " no estacionamento: o carro está lá. Registre a "
+                        + " no estacionamento: o veículo está lá. Registre a "
                           "saída dele pela placa quando sair.")
         com_chave = self._com_chave(pendentes)
         aviso_chaves = ("" if not com_chave else
@@ -788,7 +788,7 @@ class ControleMixin:
         carros = [formatar_placa(e["placa"]) for e in estadias
                   if e["registro_id"] in ids]
         aviso_carros = "" if not carros else (
-            "\n\n" + ("O carro " if len(carros) == 1 else "Os carros ")
+            "\n\n" + ("O veículo " if len(carros) == 1 else "Os veículos ")
             + ", ".join(carros)
             + (" dessa visita continua" if len(carros) == 1
                else " dessas visitas continuam")
@@ -918,11 +918,11 @@ class ControleMixin:
             return False
         self.app.atualizar_tabela()
         if not gravou:
-            mensagens.aviso("Saída", "Esse carro já tinha saído (outra "
+            mensagens.aviso("Saída", "Esse veículo já tinha saído (outra "
                                      "estação). A lista foi atualizada.")
             return False
         self._saida_para_desfazer = saida
-        self.avisar(f"Saída do carro {formatar_placa(estadia['placa'])} "
+        self.avisar(f"Saída do veículo {formatar_placa(estadia['placa'])} "
                     f"registrada às {momento:%H:%M}, sem o dono (liberada por "
                     f"{autorizacao['autorizado_por']}).",
                     desfazer={"veiculos": [estadia["id"]]})
@@ -1087,16 +1087,16 @@ class ControleMixin:
         levou = [e for i, e in (levados or {}).items() if i in ids]
         if len(ids) == 1 and levou:
             e = levou[0]
-            return (f" (levou o carro {formatar_placa(e['placa'])} de "
+            return (f" (levou o veículo {formatar_placa(e['placa'])} de "
                     f"{e['nome'].split()[0]}, autorizado)")
         if ids & set(com_veiculo):
-            return " (saiu de carro)" if len(ids) == 1 else " (com os carros)"
+            return " (saiu com o veículo)" if len(ids) == 1 else " (com os veículos)"
         ficam = [formatar_placa(p) for i, placas in a_pe.items() if i in ids
                  for p in placas]
         if len(ficam) == 1:
-            return f" (a pé; o carro {ficam[0]} fica no estacionamento)"
+            return f" (a pé; o veículo {ficam[0]} fica no estacionamento)"
         if ficam:
-            return (f" (a pé; os carros {', '.join(ficam)} ficam no "
+            return (f" (a pé; os veículos {', '.join(ficam)} ficam no "
                     "estacionamento)")
         return ""
 
@@ -1112,7 +1112,7 @@ class ControleMixin:
                 self._saida_para_desfazer, autor=self.app.autor)
             if ok:
                 self.app.atualizar_tabela()
-                self.avisar("Saída desfeita: o carro voltou a constar no "
+                self.avisar("Saída desfeita: o veículo voltou a constar no "
                             "estacionamento." if desfeitas else "",
                             icone=ICONE["desfazer"])
             return

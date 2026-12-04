@@ -36,7 +36,7 @@ class Opcao:
 
     @property
     def nome(self):
-        # "sem carro" (entrada e saída) ou "sem placa" (editar, RN47)
+        # "sem veiculo" (entrada e saída) ou "sem placa" (editar, RN47)
         if self.palavra.valor == "sem" and self.valores:
             return "sem " + self.valores[0].valor
         return self.palavra.valor
@@ -282,14 +282,14 @@ class AnalisadorSintatico:
         opcoes = []
         while self._eh(*OPCOES_ENTRADA):
             opcoes.append(self._opcao_ent())
-        self.esperado = ("uma opção (placa, sem carro, nome, cel, empresa, "
+        self.esperado = ("uma opção (placa, sem veículo, nome, cel, empresa, "
                          "motivo, as, em) ou o fim da linha"
                          + ("" if tipo or opcoes else
                                                 ", ou o tipo"))
         return ComandoEntrada(comando, cpf, tipo, opcoes)
 
     def _opcao_ent(self):
-        """opcao_ent = "placa" PLACA | "sem" "carro" | "nome" TEXTO
+        """opcao_ent = "placa" PLACA | "sem" "veiculo" | "nome" TEXTO
                      | "cel" NUMERO | "empresa" TEXTO | "motivo" TEXTO
                      | "as" HORA | "em" DATA HORA ;"""
         palavra = self.atual.valor
@@ -317,15 +317,15 @@ class AnalisadorSintatico:
 
     def _opcao_comum(self):
         """As opções que entrada e saída têm iguais: "placa" PLACA,
-        "sem" "carro" e "as" HORA."""
+        "sem" "veiculo" e "as" HORA."""
         palavra = self._avancar()
         if palavra.valor == "placa":
             return Opcao(palavra, [self._esperar(PLACA, "placa",
                                                  "ex.: placa ABC1D23.")])
         if palavra.valor == "sem":
-            return Opcao(palavra, [self._palavra("carro",
+            return Opcao(palavra, [self._palavra("veiculo",
                                                  'a pé se escreve "sem '
-                                                 'carro".')])
+                                                 'veículo".')])
         return Opcao(palavra, [self._esperar(HORA, "as", "ex.: as 14:05.")])
 
     def _saida(self):
@@ -335,11 +335,11 @@ class AnalisadorSintatico:
         opcoes = []
         while self._eh(*OPCOES_SAIDA):
             opcoes.append(self._opcao_sai())
-        self.esperado = "uma opção (placa, sem carro, as) ou o fim da linha"
+        self.esperado = "uma opção (placa, sem veículo, as) ou o fim da linha"
         return ComandoSaida(comando, alvo, opcoes)
 
     def _opcao_sai(self):
-        """opcao_sai = "placa" PLACA | "sem" "carro" | "as" HORA ;"""
+        """opcao_sai = "placa" PLACA | "sem" "veiculo" | "as" HORA ;"""
         return self._opcao_comum()
 
     def _implicito(self):
@@ -393,7 +393,7 @@ class AnalisadorSintatico:
                              "Ex.: " + exemplo("editar"))
         palavra = self._avancar()
         if palavra.valor == "sem":        # tira um carro do cadastro (RN47)
-            dica = "para tirar um carro: sem placa ABC1D23."
+            dica = "para tirar um veículo: sem placa ABC1D23."
             chave = self._palavra("placa", dica)
             return Opcao(palavra, [chave, self._esperar(PLACA, "sem placa",
                                                         dica)])

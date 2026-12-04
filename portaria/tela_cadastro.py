@@ -701,10 +701,10 @@ class AbaCadastro(ControleMixin):
             return None
         if resposta == ENTRAR_COM_SENHA:
             autorizacao = autorizar_excecao(
-                self.app, [f"{registro['nome']} já tem {len(estadias)} carros "
+                self.app, [f"{registro['nome']} já tem {len(estadias)} veículos "
                            "no estacionamento: outro só entra com a senha de "
                            "um administrador."],
-                f"A entrada do carro {formatar_placa(registro['placa'])}",
+                f"A entrada do veículo {formatar_placa(registro['placa'])}",
                 so_com_senha=True)
             return None if autorizacao is None else {
                 "autorizacao_carros": autorizacao}
@@ -712,10 +712,10 @@ class AbaCadastro(ControleMixin):
             estadia = next(e for e in estadias if e["id"] == resposta[1])
             placa = formatar_placa(estadia["placa"])
             autorizacao = autorizar_excecao(
-                self.app, [f"O carro {placa} consta no estacionamento desde "
+                self.app, [f"O veículo {placa} consta no estacionamento desde "
                            f"{self._quando(estadia['entrada'])}, mas já saiu "
                            "sem registro: a saída dele é corrigida agora."],
-                f"A correção da saída do carro {placa}", veiculo=True)
+                f"A correção da saída do veículo {placa}", veiculo=True)
             return None if autorizacao is None else {
                 "carro_ja_saiu": estadia["id"],
                 "autorizacao_ja_saiu": autorizacao}
@@ -740,14 +740,14 @@ class AbaCadastro(ControleMixin):
         placa = formatar_placa(registro["placa"])
         if bloquear:
             autorizacao = autorizar_excecao(
-                self.app, [f"{regra}: a entrada de carro só passa com a senha "
+                self.app, [f"{regra}: a entrada com o veículo só passa com a senha "
                            "de um administrador."],
-                f"A entrada do carro {placa}", so_com_senha=True)
+                f"A entrada do veículo {placa}", so_com_senha=True)
             return None if autorizacao is None else {
                 "autorizacao_lotacao": autorizacao}
         if not self.app.perguntar(
                 mensagens.confirmar, "Estacionamento lotado",
-                f"{regra}.\nRegistrar a entrada do carro {placa} mesmo assim? "
+                f"{regra}.\nRegistrar a entrada do veículo {placa} mesmo assim? "
                 "A entrada fica no histórico."):
             return None
         return {"lotado_confirmado": True}
@@ -819,7 +819,7 @@ class AbaCadastro(ControleMixin):
         return estadia if ok else None
 
     def _texto_carro_ja_dentro(self, estadia):
-        return (f"O carro {formatar_placa(estadia['placa'])} já está no "
+        return (f"O veículo {formatar_placa(estadia['placa'])} já está no "
                 f"estacionamento desde {self._quando(estadia['entrada'])} "
                 f"(responsável: {estadia['nome']}).\nRegistre a saída dele "
                 "pela placa ou deixe a placa vazia (entrada a pé).")
@@ -991,11 +991,11 @@ class AbaCadastro(ControleMixin):
             ok, estadia = self.app.tentar(self.app.banco.estadia_aberta, cpf=cpf)
             if ok and estadia:
                 self._situacao(
-                    "info", f"O carro {formatar_placa(estadia['placa'])} está "
+                    "info", f"O veículo {formatar_placa(estadia['placa'])} está "
                             "no estacionamento desde "
                             f"{self._quando(estadia['entrada'])}: a entrada é "
                             f"a pé. Na saída, {pessoa['nome'].split()[0]} "
-                            "pode sair com o carro (\"Saiu de carro\").",
+                            "pode sair com ele (\"Saiu com o veículo\").",
                     icone=ICONE["carro"])
         desativada = self._desativacao("cpf", cpf)
         if desativada:
@@ -1057,7 +1057,7 @@ class AbaCadastro(ControleMixin):
             # RN47: a placa que o CPF preencheu e a pessoa tem outros carros
             carros = len((self._auto or {}).get("placas", ()))
             self.lbl_dica_placa.config(
-                text=(f"{carros} carros no cadastro"
+                text=(f"{carros} veículos no cadastro"
                       if carros > 1 and placa and self._placa_sugerida()
                       else DICA_PLACA), fg=COR["texto_3"], font=FONTE["dica"])
             self.lbl_placa_status.config(text="")

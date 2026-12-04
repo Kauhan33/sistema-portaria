@@ -296,8 +296,8 @@ CASOS = [
     # --- Desativação de pessoa e de veículo (até a 2.2: bloqueio) ----
     caso("CT-27", ["RF10", "RN12"], NEGATIVO,
          "Pessoa ou veículo desativado",
-         "Registrar a entrada de uma pessoa desativada (CPF); ou entrar de "
-         "carro com um veículo desativado (placa); ou gravar a entrada "
+         "Registrar a entrada de uma pessoa desativada (CPF); ou entrar "
+         "com um veículo desativado (placa); ou gravar a entrada "
          "direto no banco, sem a tela.",
          "\"Acesso negado\" com \"Pessoa desativada\" (ou \"Veículo "
          "desativado\"), o motivo, quando e quem desativou; nada é gravado, "
@@ -383,10 +383,10 @@ CASOS = [
           "test_c_admin_logado_redigita_a_propria_senha"]),
 
     # --- Veículos -----------------------------------------------------
-    caso("CT-35", ["RF19", "RN32"], POSITIVO, "Dono sai com o carro",
-         "Quem entrou de carro dá a saída e responde \"Saiu de carro\"; ou "
-         "sai a pé, volta a pé e depois sai de carro.",
-         "A visita e a estadia do carro são fechadas, sem senha.",
+    caso("CT-35", ["RF19", "RN32"], POSITIVO, "Dono sai com o veículo",
+         "Quem entrou com o veículo dá a saída e responde \"Saiu com o veículo\"; ou "
+         "sai a pé, volta a pé e depois sai com o veículo.",
+         "A visita e a estadia do veículo são fechadas, sem senha.",
          ["test_interface.TestEstadiaDeVeiculo."
           "test_saiu_de_carro_fecha_visita_e_estadia",
           "test_interface.TestEstadiaDeVeiculo."
@@ -394,10 +394,10 @@ CASOS = [
           "test_interface.TestEstadiaDeVeiculo."
           "test_saiu_a_pe_volta_a_pe_e_sai_de_carro"]),
     caso("CT-36", ["RN32"], NEGATIVO, "Veículo sem o dono",
-         "O dono saiu a pé; o porteiro dá a saída pela placa do carro; "
+         "O dono saiu a pé; o porteiro dá a saída pela placa do veículo; "
          "o administrador digita a senha errada; tentativa direto no banco.",
          "\"O veículo só sai com o dono\": pede a senha de um administrador "
-         "e a justificativa; com a senha errada o carro fica; o banco "
+         "e a justificativa; com a senha errada o veículo fica; o banco "
          "recusa sem autorização.",
          ["test_interface.TestEstadiaDeVeiculo."
           "test_placa_com_o_dono_fora_pede_a_senha_do_administrador",
@@ -405,7 +405,7 @@ CASOS = [
           "test_regras_no_banco.TestVeiculoSoSaiComODono."
           "test_banco_recusa_tirar_o_carro_sem_o_dono_e_sem_autorizacao"]),
     caso("CT-37", ["RN26"], NEGATIVO, "Placa que já está no estacionamento",
-         "Registrar a entrada de carro com a placa de um carro que ainda "
+         "Registrar a entrada com a placa de um veículo que ainda "
          "está no estacionamento.",
          "Recusa: \"O veículo ... já está no estacionamento desde ...\"; o "
          "banco também recusa.",
@@ -413,11 +413,11 @@ CASOS = [
           "test_placa_que_ja_esta_no_estacionamento_nao_entra_de_novo",
           "test_regras_no_banco.TestEstadiasDeVeiculo."
           "test_placa_no_estacionamento_e_recusada_pelo_banco"]),
-    caso("CT-38", ["RF23", "RN35"], POSITIVO, "Autorizado leva o carro",
+    caso("CT-38", ["RF23", "RN35"], POSITIVO, "Autorizado leva o veículo",
          "Carla (dona) cadastrou Bruno em \"Quem pode retirar\"; Bruno está "
          "no campus a pé e dá a saída pelo CPF.",
-         "Pergunta \"Vai levar o carro ... de Carla?\"; com \"Sim, leva o "
-         "carro\" saem Bruno e o carro, sem senha (\"Veículo saiu com "
+         "Pergunta \"Vai levar o veículo ... de Carla?\"; com \"Sim, leva o "
+         "veículo\" saem Bruno e o veículo, sem senha (\"Veículo saiu com "
          "autorizado\").",
          ["test_autorizados.TestSaidaComAutorizadoNaTela."
           "test_saida_pelo_cpf_pergunta_e_leva_o_carro_sem_senha",
@@ -431,17 +431,17 @@ CASOS = [
           "test_autorizados.TestQuemLevaOCarro.test_quem_nao_esta_na_lista_pede_senha",
           "test_autorizados.TestQuemCadastra."
           "test_porteiro_com_o_dono_fora_e_recusado_direto_no_banco"]),
-    caso("CT-40", ["RF26", "RN40"], POSITIVO, "Dois carros da mesma pessoa",
-         "Ana já tem um carro no estacionamento e entra com outro; depois "
+    caso("CT-40", ["RF26", "RN40"], POSITIVO, "Dois veículos da mesma pessoa",
+         "Ana já tem um veículo no estacionamento e entra com outro; depois "
          "dá a saída.",
          "Aviso \"Ana já tem o ... no estacionamento\" com \"Entrar, ficam os "
-         "dois\"; na saída, UMA pergunta \"Com qual carro Ana está saindo?\".",
+         "dois\"; na saída, UMA pergunta \"Com qual veículo Ana está saindo?\".",
          ["test_dois_carros.TestDoisCarrosNaTela."
           "test_entrada_com_outro_carro_avisa_e_ficam_os_dois",
           "test_dois_carros.TestDoisCarrosNaTela."
           "test_saida_pergunta_uma_vez_com_os_dois_carros"]),
-    caso("CT-41", ["RN40"], NEGATIVO, "Terceiro carro",
-         "Com dois carros dela no estacionamento, Ana entra com um terceiro; "
+    caso("CT-41", ["RN40"], NEGATIVO, "Terceiro veículo",
+         "Com dois veículos dela no estacionamento, Ana entra com um terceiro; "
          "e o mesmo direto no banco.",
          "Só com a senha de um administrador; cancelando, nada muda; o banco "
          "recusa sem a senha.",
@@ -449,8 +449,8 @@ CASOS = [
           "test_dois_carros.TestDoisCarrosNoBanco."
           "test_terceiro_carro_sem_senha_e_recusado_direto_no_banco"]),
     caso("CT-42", ["RN37"], NEGATIVO, "Estacionamento lotado",
-         "Com 2 vagas ocupadas de 2, entrar de carro; com \"Bloquear quando "
-         "lotado\" ligado, entrar de carro.",
+         "Com 2 vagas ocupadas de 2, entrar com o veículo; com \"Bloquear quando "
+         "lotado\" ligado, entrar com o veículo.",
          "Aviso \"Estacionamento lotado (2/2)\" pedindo confirmação; com o "
          "bloqueio, só com a senha de um administrador (o banco confere).",
          ["test_lotacao.TestLotacaoNaTela.test_lotado_avisa_e_pede_confirmacao",
@@ -666,7 +666,7 @@ CASOS = [
     caso_da_linguagem(
         "CT-60", "Semântico", ["RF14", "RN46"], POSITIVO,
         "Aviso de tipo, opção repetida e período invertido",
-        "\"entrada 11144477735 prestador sem carro\" (o cadastro diz "
+        "\"entrada 11144477735 prestador sem veículo\" (o cadastro diz "
         "Visitante); \"entrada ... placa ABC1234 placa XYZ9876\"; \"buscar "
         "maria de 15/10/2026 ate 01/10/2026\".",
         "Tipo diferente é um AVISO (como uma conversão de tipo): pergunta "
@@ -681,8 +681,8 @@ CASOS = [
     caso_da_linguagem(
         "CT-61", "Semântico", ["RN17", "RN24"], POSITIVO,
         "Horário e retroativo pedem a autorização",
-        "\"entrada ... visitante sem carro em 18/10/2026 08:00\" (dia já "
-        "fechado); às 19:30, \"entrada ... visitante sem carro as 19:10\" "
+        "\"entrada ... visitante sem veículo em 18/10/2026 08:00\" (dia já "
+        "fechado); às 19:30, \"entrada ... visitante sem veículo as 19:10\" "
         "(fora da janela 08:00–18:00); \"as 20:00\" (futuro).",
         "Os dois primeiros passam no semântico com a checagem "
         "AUTORIZACAO (a execução abre a autorização do administrador); o "
@@ -696,8 +696,8 @@ CASOS = [
         "F2 ou Ctrl+K em qualquer página; no campo, só \"111.444.777-35\" "
         "ou só \"qwe-1234\" e Enter.",
         "O cursor vai ao campo Comando (no lugar da Saída rápida). Só o "
-        "CPF dá a saída da pessoa (com a pergunta do carro); só a placa "
-        "tira o carro (\"Beto saiu junto com o carro?\"), como antes.",
+        "CPF dá a saída da pessoa (com a pergunta do veículo); só a placa "
+        "tira o veículo (\"Beto saiu junto com o veículo?\"), como antes.",
         ["test_interface_comando.TestCampoComando."
          "test_f2_e_ctrl_k_levam_ao_campo",
          "test_interface_comando.TestSaidaRapidaContinua."
@@ -760,8 +760,8 @@ CASOS = [
         "CT-66", "Execução", ["RN24", "RN34", "RN40", "RN46"], POSITIVO,
         "O comando abre os mesmos diálogos do formulário",
         "\"entrada 11144477735\" de quem tem placa no cadastro; \"saida\" de "
-        "quem tem dois carros; entrada retroativa de dia fechado.",
-        "Abre \"Beto vai entrar de carro?\", \"Com qual carro Beto está "
+        "quem tem dois veículos; entrada retroativa de dia fechado.",
+        "Abre \"Beto vai entrar com o veículo?\", \"Com qual veículo Beto está "
         "saindo?\" e a autorização do administrador; cancelar não grava "
         "nada; com a senha, grava a \"Exceção autorizada\".",
         ["test_interface_comando.TestComandoAbreOsDialogos."
@@ -775,9 +775,9 @@ CASOS = [
         "Entrada e saída: o banco fica igual ao do formulário",
         "Dois bancos iguais: num, o formulário; no outro, \"entrada "
         "529.982.247-25 visitante nome \"Ana Silva\" cel ... placa "
-        "ABC1D23\", \"entrada CPF\" (pergunta do carro), \"saida CPF sem "
-        "carro\" e a entrada retroativa autorizada.",
-        "Visitas, estadias dos carros, pessoas e histórico (quem fez o "
+        "ABC1D23\", \"entrada CPF\" (pergunta do veículo), \"saida CPF sem "
+        "veículo\" e a entrada retroativa autorizada.",
+        "Visitas, estadias dos veículos, pessoas e histórico (quem fez o "
         "quê) iguais nos dois bancos: o comando é só outra porta de "
         "entrada.",
         ["test_interface_comando.TestExecucaoIgualAoFormulario."
@@ -803,33 +803,33 @@ CASOS = [
          "test_linguagem.TestSemantico.test_crud_da_pessoa"]),
     caso_da_linguagem(
         "CT-69", "Semântico", ["RF33", "RN47"], POSITIVO,
-        "Vários carros no cadastrar e no editar",
+        "Vários veículos no cadastrar e no editar",
         "cadastrar 123.456.789-09 visitante nome \"Rui Lima\" cel "
         "31987651234 placa NEY4829 placa ABC1D23; depois \"editar ... placa "
         "NEY4829 sem placa QWE1E34\".",
-        "O cadastro fica com os dois carros (NEY4829 é a principal); o "
-        "editar inclui um carro e tira outro, e a principal continua a "
+        "O cadastro fica com os dois veículos (NEY4829 é a principal); o "
+        "editar inclui um veículo e tira outro, e a principal continua a "
         "mesma enquanto não for tirada.",
         ["test_linguagem.TestSemantico."
          "test_varias_placas_no_cadastrar_e_no_editar"]),
     caso_da_linguagem(
         "CT-70", "Semântico", ["RN47"], NEGATIVO,
-        "Carro que não é da pessoa, incluído e tirado juntos, mais de 5",
+        "Veículo que não é da pessoa, incluído e tirado juntos, mais de 5",
         "\"editar ... sem placa NEY4829\" (não está no cadastro); \"placa "
         "NEY4829 sem placa NEY4829\"; cadastrar com 6 placas; \"sem NEY4829\" "
         "(falta a palavra placa).",
-        "Erro semântico com a regra RN47 e o ^ no carro (\"não está no "
+        "Erro semântico com a regra RN47 e o ^ no veículo (\"não está no "
         "cadastro\", \"incluído e tirado\", \"No máximo 5 placas\"); o "
         "último é erro sintático: esperado \"placa\". Nada é gravado.",
         ["test_linguagem.TestSemantico.test_varias_placas_erros"]),
     caso_da_linguagem(
         "CT-71", "Execução", ["RF33", "RN46", "RN47"], POSITIVO,
-        "Vários carros pela linguagem = pelo formulário",
-        "Num banco, Nova pessoa com dois carros e Editar trocando um deles; "
+        "Vários veículos pela linguagem = pelo formulário",
+        "Num banco, Nova pessoa com dois veículos e Editar trocando um deles; "
         "no outro, os mesmos passos por cadastrar e editar; depois "
         "\"situacao\".",
-        "Os dois bancos ficam iguais (pessoas, carros e histórico) e o "
-        "situacao mostra \"2 carros no cadastro: ABC1D23, QWE1E34\".",
+        "Os dois bancos ficam iguais (pessoas, veículos e histórico) e o "
+        "situacao mostra \"2 veículos no cadastro: ABC1D23, QWE1E34\".",
         ["test_interface_comando.TestExecucaoIgualAoFormulario."
          "test_varias_placas_igual_ao_formulario"]),
 
@@ -840,7 +840,7 @@ CASOS = [
          "BRA2E19 + Enter e NEY4829 + Enter; Cadastrar.",
          "As duas placas aparecem embaixo do campo e ficam no cadastro (a 1ª "
          "é a principal); a lista mostra \"BRA2E19 +1\" e a ficha tem a "
-         "linha Carro com as duas.",
+         "linha Veículo com as duas.",
          ["test_interface.TestVariasPlacas.test_nova_pessoa_com_duas_placas",
           "test_interface.TestVariasPlacas."
           "test_ficha_lista_e_escolha_do_carro",
@@ -862,12 +862,12 @@ CASOS = [
           "test_placas.TestPlacasNoBanco."
           "test_cadastro_recusa_placa_invalida_e_passar_do_maximo"]),
     caso("CT-74", ["RF28", "RN47", "RN35"], POSITIVO,
-         "Editar: incluir e tirar carros",
+         "Editar: incluir e tirar veículos",
          "Editar a pessoa com QWE1234: incluir NEY4829 e ABC1D23, tirar "
-         "QWE1234 pelo ×, salvar. Num carro com alguém na lista de quem "
-         "pode retirar, tirar esse carro do cadastro.",
+         "QWE1234 pelo ×, salvar. Num veículo com alguém na lista de quem "
+         "pode retirar, tirar esse veículo do cadastro.",
          "O cadastro fica com NEY4829 (principal) e ABC1D23; o histórico "
-         "registra as placas incluídas e tiradas; quem podia retirar o carro "
+         "registra as placas incluídas e tiradas; quem podia retirar o veículo "
          "tirado sai da lista.",
          ["test_interface.TestVariasPlacas."
           "test_enter_no_campo_adiciona_e_o_x_tira",
@@ -875,12 +875,12 @@ CASOS = [
           "test_placas.TestPlacasNoBanco."
           "test_tirar_a_placa_remove_quem_podia_retirar_aquele_carro"]),
     caso("CT-75", ["RN34", "RN47", "RN12"], POSITIVO,
-         "Entrada de quem tem dois carros: escolhe com qual",
+         "Entrada de quem tem dois veículos: escolhe com qual",
          "Beto tem QWE1234 e NEY4829. O porteiro digita o CPF dele e "
          "Registrar entrada; na pergunta, escolhe NEY4829.",
-         "O campo Placa avisa \"2 carros no cadastro\"; a pergunta tem um "
-         "botão por carro (o que já está no estacionamento não aparece); a "
-         "visita e a estadia ficam com NEY4829. Carro desativado escolhido: "
+         "O campo Placa avisa \"2 veículos no cadastro\"; a pergunta tem um "
+         "botão por veículo (o que já está no estacionamento não aparece); a "
+         "visita e a estadia ficam com NEY4829. Veículo desativado escolhido: "
          "\"Acesso negado\".",
          ["test_interface_entrada_de_carro.TestEntradaComVariosCarros."
           "test_um_botao_por_carro_e_entra_com_o_escolhido",
@@ -893,11 +893,11 @@ CASOS = [
           "test_placas.TestPlacasNoBanco."
           "test_visita_com_outro_carro_guarda_a_placa"]),
     caso("CT-76", ["RN47", "RN35", "RN12"], POSITIVO,
-         "Ficha: escolher o carro de que se fala",
-         "Na ficha de quem tem dois carros, clicar no segundo na linha "
-         "Carro; adicionar alguém em Quem pode retirar; Desativar placa.",
+         "Ficha: escolher o veículo de que se fala",
+         "Na ficha de quem tem dois veículos, clicar no segundo na linha "
+         "Veículo; adicionar alguém em Quem pode retirar; Desativar placa.",
          "A placa desenhada muda; a pessoa adicionada vale só para aquele "
-         "carro; o carro desativado fica em vermelho na linha Carro.",
+         "veículo; o veículo desativado fica em vermelho na linha Veículo.",
          ["test_interface.TestVariasPlacas."
           "test_ficha_lista_e_escolha_do_carro",
           "test_interface.TestVariasPlacas.test_desativar_o_carro_escolhido",
@@ -906,7 +906,7 @@ CASOS = [
     caso("CT-77", ["RN47"], POSITIVO,
          "Banco da 2.4 atualizado para a 2.5",
          "Abrir com a 2.5 um banco da 2.4 (esquema v11) com visitas de "
-         "carros diferentes da mesma pessoa.",
+         "veículos diferentes da mesma pessoa.",
          "O banco vira v12 com backup antes; nada se perde; o cadastro de "
          "cada pessoa passa a ter a placa principal e as placas das visitas.",
          ["test_placas.TestMigracaoV11ParaV12."
@@ -927,9 +927,9 @@ CASOS = [
     # --- Revisão 2.5.1: testes por ataque (aleatórios, fuzz, concorrência)
     caso("CT-79", ["RN25", "RN47", "RF09"], POSITIVO,
          "Desfazer a saída depois de corrigir a placa",
-         "A visita entra com o carro BRA2E19 e sai com ele; a placa da "
+         "A visita entra com o veículo BRA2E19 e sai com ele; a placa da "
          "visita é corrigida para RST4A56 (ou apagada); a saída é desfeita.",
-         "Volta ao estacionamento o carro da placa corrigida (ou nenhum, se "
+         "Volta ao estacionamento o veículo da placa corrigida (ou nenhum, se "
          "a visita ficou sem placa). Antes, voltava o BRA2E19 ligado a uma "
          "visita que diz RST4A56 (achado pelas sequências aleatórias).",
          ["test_aleatorio.TestCasosAchados."
@@ -939,20 +939,20 @@ CASOS = [
     caso("CT-80", ["RN05", "RN25", "RN47"], POSITIVO,
          "Sequências aleatórias: as regras nunca quebram",
          "750 operações sorteadas (entradas, saídas, desfazer, correções, "
-         "exclusões, carros, desativações, cadastro com várias placas, quem "
+         "exclusões, veículos, desativações, cadastro com várias placas, quem "
          "pode retirar, Encerrar o dia), conferindo tudo depois de cada uma. "
          "Na revisão rodaram também 32 sementes de 1.500 passos (48 mil "
          "operações).",
          "Nenhuma regra quebra: um CPF com no máximo uma visita aberta, uma "
          "placa com no máximo uma estadia aberta, a placa principal entre os "
-         "carros da pessoa, o histórico só cresce, contadores certos, banco "
+         "veículos da pessoa, o histórico só cresce, contadores certos, banco "
          "íntegro; recusa é sempre a mensagem para o usuário (ErroDados).",
          ["test_aleatorio.TestSequenciasAleatorias."
           "test_invariantes_em_sequencias_aleatorias"]),
     caso("CT-81", ["RN05", "RN25", "RN11"], POSITIVO,
          "Duas estações no mesmo banco ao mesmo tempo",
          "Threads com o banco aberto no mesmo arquivo: a mesma pessoa "
-         "entrando nas duas, a mesma saída, o mesmo carro, 8 estações "
+         "entrando nas duas, a mesma saída, o mesmo veículo, 8 estações "
          "gravando 15 entradas cada, a correção de uma visita que a outra "
          "estação mudou e o mesmo cadastro com placas nas duas.",
          "Uma estação ganha e a outra recebe a mensagem (ou nada a fazer); "
@@ -992,10 +992,10 @@ CASOS = [
           "test_filtro_da_atividade_acha_evento_antigo",
           "test_interface.TestAbaUsuarios.test_filtro_da_atividade"]),
     caso("CT-84", ["RF33", "RN47"], POSITIVO,
-         "Ficha com 5 carros",
-         "Na ficha de quem tem 5 carros (um deles desativado), escolher o "
-         "último na linha Carro.",
-         "Com mais de 3 carros a linha Carro é uma lista (os botões não "
+         "Ficha com 5 veículos",
+         "Na ficha de quem tem 5 veículos (um deles desativado), escolher o "
+         "último na linha Veículo.",
+         "Com mais de 3 veículos a linha Veículo é uma lista (os botões não "
          "cabiam: o 4º saía cortado e o 5º sumia); o desativado aparece "
          "marcado; a placa desenhada e a lista de quem pode retirar seguem "
          "a escolha.",
@@ -1012,7 +1012,7 @@ CASOS = [
           "test_buscar_com_periodo_usa_o_indice_da_entrada"]),
     caso("CT-86", ["RN33", "RNF05"], NEGATIVO,
          "Exportação CSV sem fórmula do Excel",
-         "Exportar textos que começam com =, +, -, @, TAB ou retorno de carro.",
+         "Exportar textos que começam com =, +, -, @, TAB ou retorno com o veículo.",
          "A célula recebe um apóstrofo na frente: o Excel mostra o texto e "
          "não executa a fórmula (CSV injection, OWASP).",
          ["test_backup.TestCelulaDoCsv."
@@ -1046,15 +1046,15 @@ CASOS = [
          "test_linguagem.TestLexico."
          "test_cpf_depois_de_aspas_sem_fechamento_e_mascarado"]),
     caso("CT-89", ["RF09", "RN47", "RN35"], POSITIVO,
-         "Corrigir a placa digitada errado tira a placa dos carros",
-         "Ana entra com ABC1D28 (digitado errado; o carro é o ABC1D23) e a "
+         "Corrigir a placa digitada errado tira a placa dos veículos",
+         "Ana entra com ABC1D28 (digitado errado; o veículo é o ABC1D23) e a "
          "visita é corrigida. Outra visita com NEY4829 é corrigida, mas uma "
          "visita anterior também usou NEY4829. Uma visita do CPF errado é "
          "passada para o CPF certo.",
-         "ABC1D28 sai dos carros de Ana (e de quem podia retirá-lo) e não "
-         "aparece mais em \"Vai entrar de carro?\"; NEY4829 fica, porque "
+         "ABC1D28 sai dos veículos de Ana (e de quem podia retirá-lo) e não "
+         "aparece mais em \"Vai entrar com o veículo?\"; NEY4829 fica, porque "
          "outra visita a usou; a placa sai também da pessoa do CPF errado; "
-         "se era a principal, a principal vira a do carro mais recente; o "
+         "se era a principal, a principal vira a do veículo mais recente; o "
          "histórico registra.",
          ["test_placas.TestCorrecaoDaPlaca."
           "test_placa_digitada_errado_sai_dos_carros",
@@ -1617,16 +1617,16 @@ CASOS = [
           "test_v35.TestCoresDaAparencia.test_nomes_batem_com_o_que_o_banco_aceita",
           "test_v35.TestCoresDaAparencia.test_as_mesmas_chaves_de_cor_em_toda_combinacao"]),
     caso("CT-141", ["RF09", "RN35"], POSITIVO,
-         "Histórico da pessoa: de carro ou a pé",
-         "Abrir a ficha (seção Visitas) de quem entrou de carro e saiu de "
-         "carro; de quem saiu a pé deixando o carro; de quem saiu a pé e "
-         "voltou depois para buscar o carro; de quem está dentro; e de uma "
+         "Histórico da pessoa: com o veículo ou a pé",
+         "Abrir a ficha (seção Visitas) de quem entrou com o veículo e saiu de "
+         "veículo; de quem saiu a pé deixando o veículo; de quem saiu a pé e "
+         "voltou depois para buscar o veículo; de quem está dentro; e de uma "
          "visita antiga, de antes do controle do estacionamento.",
-         "Cada visita diz como entrou e como saiu: \"Entrou de carro "
-         "(BRA2E19) · saiu de carro\", \"... · saiu a pé, o carro ficou no "
-         "estacionamento\", \"Entrou a pé · saiu com o carro BRA2E19\", "
+         "Cada visita diz como entrou e como saiu: \"Entrou com o veículo "
+         "(BRA2E19) · saiu com o veículo\", \"... · saiu a pé, o veículo ficou no "
+         "estacionamento\", \"Entrou a pé · saiu com o veículo BRA2E19\", "
          "\"Entrou a pé · saiu a pé\"; a visita aberta só diz como entrou; a "
-         "antiga, sem estadia, mostra \"saiu de carro\".",
+         "antiga, sem estadia, mostra \"saiu com o veículo\".",
          ["test_v35.TestDescreverVeiculo.test_os_textos",
           "test_v35.TestDescreverVeiculo.test_legado_sem_estadia_saiu_de_carro",
           "test_v35.TestComoEntrouESaiuNoBanco.test_dono_sai_de_carro",
@@ -1638,12 +1638,12 @@ CASOS = [
           "test_v35.TestComoEntrouESaiuNoBanco.test_desfazer_a_saida_apaga_o_carro_da_saida",
           "test_v35.TestHistoricoNaFicha.test_ficha_com_a_visita_aberta_so_diz_como_entrou"]),
     caso("CT-142", ["RF09", "RN35", "RF23"], POSITIVO,
-         "Histórico da pessoa: saiu com o carro de outra pessoa",
+         "Histórico da pessoa: saiu com o veículo de outra pessoa",
          "Bruno, da lista de quem pode retirar o BRA2E19 de Carla, sai pelo "
-         "CPF e responde que vai levar o carro; abrir a ficha dele e a dela.",
-         "Na ficha do Bruno: \"Entrou a pé · saiu com o carro BRA2E19, de "
-         "Carla Nogueira\"; na da Carla: \"Entrou de carro (BRA2E19) · saiu a "
-         "pé, o carro ficou no estacionamento\".",
+         "CPF e responde que vai levar o veículo; abrir a ficha dele e a dela.",
+         "Na ficha do Bruno: \"Entrou a pé · saiu com o veículo BRA2E19, de "
+         "Carla Nogueira\"; na da Carla: \"Entrou com o veículo (BRA2E19) · saiu a "
+         "pé, o veículo ficou no estacionamento\".",
          ["test_v35.TestHistoricoNaFicha.test_ficha_mostra_quem_levou_o_carro_de_quem",
           "test_v35.TestComoEntrouESaiuNoBanco.test_autorizado_leva_o_carro_de_outra_pessoa",
           "test_v35.TestComoEntrouESaiuNoBanco.test_nome_do_dono_e_o_do_cadastro_atual"]),
@@ -2112,6 +2112,28 @@ CASOS = [
           "test_interface_comando.TestConsoleNaPaginaDoComando.test_erro_abre_o_console_no_controle",
           "test_interface_comando.TestConsoleNaPaginaDoComando.test_nao_aparece_no_cadastro",
           "test_interface_comando.TestConsoleNaPaginaDoComando.test_fechar_e_abrir_de_novo_no_controle"]),
+    caso("CT-164", ["RNF01", "RF14", "RN34", "RN40"], POSITIVO,
+         "\"Veículo\" em todo o sistema (no lugar de \"carro\")",
+         "Abrir Movimento › Veículos; procurar \"carro\" em todos os textos "
+         "do programa; na linguagem, \"saida CPF sem veiculo\", \"sem "
+         "veículo\" e \"sem carro\"; ler no relatório de exceções um "
+         "\"Terceiro carro\" gravado antes da 3.6.2.",
+         "O Movimento diz \"duplo clique registra a saída do veículo\" "
+         "(achado do aluno); nenhum texto da tela fala em carro; as três "
+         "formas dão a mesma saída a pé; a exceção antiga aparece como "
+         "\"Terceiro veículo\" (o histórico encadeado não se reescreve).",
+         ["test_v362.TestNenhumCarroNaTela.test_nenhum_texto_fala_em_carro",
+          "test_v362.TestNenhumCarroNaTela.test_a_varredura_acha_um_texto_com_carro",
+          "test_v362.TestMovimentoVeiculos.test_status_da_lista_de_veiculos",
+          "test_v362.TestPalavraVeiculoNaLinguagem.test_veiculo_e_carro_sao_a_mesma_palavra",
+          "test_v362.TestPalavraVeiculoNaLinguagem.test_palavras_da_linguagem",
+          "test_v362.TestPalavraVeiculoNaLinguagem.test_saida_a_pe_nas_tres_formas_da_o_mesmo_plano",
+          "test_v362.TestPalavraVeiculoNaLinguagem.test_sem_sem_a_palavra_explica_com_veiculo",
+          "test_v362.TestPalavraVeiculoNaLinguagem.test_placa_e_sem_veiculo_juntos_sao_recusados",
+          "test_v362.TestTerceiroVeiculoNasExcecoes.test_o_evento_novo_fala_em_veiculo",
+          "test_v362.TestTerceiroVeiculoNasExcecoes.test_o_nome_antigo_continua_sendo_a_mesma_excecao",
+          "test_v362.TestTerceiroVeiculoNasExcecoes.test_filtro_tipo_sem_carro",
+          "test_v362.TestTerceiroVeiculoNasExcecoes.test_evento_antigo_no_relatorio_de_excecoes"]),
     caso_da_linguagem(
         "CT-108", "Semântico", ["RN46", "RN48"], NEGATIVO,
         "Empresa e motivo: as mesmas regras do formulário",

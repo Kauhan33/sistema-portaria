@@ -4,7 +4,7 @@ Projeto da disciplina **Teoria da Computação e Compiladores** (8º período �
 Controle de entrada e saída de pessoas no campus, feito em Python com Tkinter, e
 relacionado com as fases de um compilador (léxica, sintática e semântica).
 
-**Versão atual: 3.6.1** (projeto final, Atividade A3, com todos os desafios extras) — veja [Versões](#versões). Download (instalador ou `.exe` portátil) na página de [Releases](https://github.com/Kauhan33/sistema-portaria/releases).
+**Versão atual: 3.6.2** (projeto final, Atividade A3, com todos os desafios extras) — veja [Versões](#versões). Download (instalador ou `.exe` portátil) na página de [Releases](https://github.com/Kauhan33/sistema-portaria/releases).
 
 ![Tela Controle de acesso](docs/design/final/v34_controle_claro.png)
 
@@ -136,7 +136,7 @@ logado e ativo.
 python -m unittest -v
 ```
 
-1617 testes (biblioteca padrão `unittest`) cobrindo o **enunciado da
+1629 testes (biblioteca padrão `unittest`) cobrindo o **enunciado da
 Atividade A3 item por item** (`tests/test_enunciado_a3.py`: as três telas, os
 requisitos técnicos e os desafios extras, além de um teste de que usar as telas
 não consome os recursos do Windows), os **módulos da 3.2**
@@ -152,23 +152,23 @@ e do modo didático), validações, regras de
 negócio, login, senhas, permissões, cadastro de pessoas e preenchimento
 automático, saída rápida e desfazer, correção de registros, **desativação de
 pessoa e de veículo**, **Nova pessoa, Editar e Excluir pessoa**, os
-**vários carros de uma pessoa** e a migração do banco v11 para o v12, editar
-usuário, feriado, evento e a validade de quem pode retirar o carro, o
+**vários veículos de uma pessoa** e a migração do banco v11 para o v12, editar
+usuário, feriado, evento e a validade de quem pode retirar o veículo, o
 desenho da **placa antiga** e o layout do Movimento,
 **regras de horário** (cada categoria dentro e fora da janela, ninguém entra
 depois de fechar, feriados, eventos, 24 h, lançamento retroativo nos três
 casos, tolerância, tempo excedido, saída pendente, autorização do
 administrador com e sem senha, encerrar o dia, Configurações, evento que
 soma ao dia, saída com o campus fechado, prazo da categoria), **estadia de
-veículo** (sair a pé, voltar, sair de carro, saída pela placa, veículo
-pendente, dois carros, exclusão que mantém o carro), **o veículo só sai com o
+veículo** (sair a pé, voltar, sair com o veículo, saída pela placa, veículo
+pendente, dois veículos, exclusão que mantém o veículo), **o veículo só sai com o
 dono** (senha do administrador, inclusive logado; senha errada; outra pessoa
-com o carro; desfazer, correção, exclusão e importação que não burlam), a
-pergunta **"de carro ou a pé?"** na entrada, o **tamanho máximo de todos os
+com o veículo; desfazer, correção, exclusão e importação que não burlam), a
+pergunta **"com o veículo ou a pé?"** na entrada, o **tamanho máximo de todos os
 campos** (digitação, colagem, validação e banco), a **versão 2.2** (senha do
 administrador conferida pelo banco, troca de senha obrigatória, códigos de
-recuperação, quem pode retirar o veículo, carro esquecido, lotação,
-"Ausentar", o relatório de exceções e os dois carros da mesma pessoa, inclusive ataques direto ao banco sem
+recuperação, quem pode retirar o veículo, veículo esquecido, lotação,
+"Ausentar", o relatório de exceções e os dois veículos da mesma pessoa, inclusive ataques direto ao banco sem
 passar pela tela e a migração de um banco v10 com dados), duas estações ao mesmo
 tempo (correção com a linha desatualizada, saídas e Encerrar o dia em
 paralelo), histórico de visitas e ordenação na página Pessoas, o
@@ -230,8 +230,8 @@ os próprios **dados de demonstração** do programa).
 | **Aparência** (3.5) — barra lateral, botões, tema e letra, cada opção com prévia | **Barra lateral vermelha** |
 | ![Barra branca e botões azuis](docs/design/final/v35_cadastro_branca_azul.png) | ![Tema escuro, barra vermelha e botões azuis](docs/design/final/v35_aparencia_escuro_vermelha_azul.png) |
 | **Barra branca e botões azuis**, no Cadastro | **Tema escuro** com a barra vermelha e os botões azuis |
-| ![Botões brancos](docs/design/final/v35_cadastro_botao_branco.png) | ![Histórico com o carro](docs/design/final/v35_pessoas_historico_carro.png) |
-| **Botões brancos**, com contorno escuro no tema claro | **Pessoas › Visitas** (3.5) — como entrou e saiu; aqui, com o carro de outra pessoa |
+| ![Botões brancos](docs/design/final/v35_cadastro_botao_branco.png) | ![Histórico com o veículo](docs/design/final/v35_pessoas_historico_carro.png) |
+| **Botões brancos**, com contorno escuro no tema claro | **Pessoas › Visitas** (3.5) — como entrou e saiu; aqui, com o veículo de outra pessoa |
 | ![Símbolo na barra lateral](docs/design/final/v35_simbolo_laterais.png) | ![Ícone e logo](docs/design/final/v35_simbolo_icone.png) |
 | **Símbolo novo** (3.5) — a cancela suave na barra grafite, vermelha e branca, no claro e no escuro | **Ícone e logo** — o `.ico` de 256 a 16 px e o logo do login |
 | ![Login](docs/design/final/v34_login_claro.png) | ![Mostrar senha](docs/design/final/v34_login_olho_aberto_claro.png) |
@@ -277,18 +277,18 @@ Comando, e nos anteriores à 2.3, a página Bloqueios.
 
 | | |
 |---|---|
-| ![Ficha com dois carros](docs/design/final/v25_ficha_carros_claro.png) | ![Editar com várias placas](docs/design/final/v25_editar_placas_claro.png) |
-| **Ficha › Veículo (2.5)** — a linha **Carro** escolhe de qual carro se fala | **Editar pessoa** — o campo **Placas**: Enter ou "Adicionar" põe mais uma, o × tira |
-| ![Vai entrar de carro? com dois carros](docs/design/final/v25_entrada_dois_carros_claro.png) | ![Carro desativado na ficha](docs/design/final/v25_ficha_carro_desativado_escuro.png) |
-| **"Vai entrar de carro?"** — um botão por carro do cadastro | O carro **desativado** em vermelho na linha Carro (tema escuro) |
-| ![Pessoas desativadas](docs/design/final/v25_pessoas_desativadas_claro_1366x670.png) | ![Comandos com vários carros](docs/design/final/v25_comando_placas_escuro.png) |
+| ![Ficha com dois veículos](docs/design/final/v25_ficha_carros_claro.png) | ![Editar com várias placas](docs/design/final/v25_editar_placas_claro.png) |
+| **Ficha › Veículo (2.5)** — a linha **Veículo** escolhe de qual veículo se fala | **Editar pessoa** — o campo **Placas**: Enter ou "Adicionar" põe mais uma, o × tira |
+| ![Vai entrar com o veículo? com dois veículos](docs/design/final/v25_entrada_dois_carros_claro.png) | ![Veículo desativado na ficha](docs/design/final/v25_ficha_carro_desativado_escuro.png) |
+| **"Vai entrar com o veículo?"** — um botão por veículo do cadastro | O veículo **desativado** em vermelho na linha Veículo (tema escuro) |
+| ![Pessoas desativadas](docs/design/final/v25_pessoas_desativadas_claro_1366x670.png) | ![Comandos com vários veículos](docs/design/final/v25_comando_placas_escuro.png) |
 | A subaba **Pessoas desativadas** (antes "Desativadas") | `cadastrar ... placa A placa B`, `situacao` e `editar ... sem placa` |
 | ![Comando com sucesso](docs/design/final/v24_comando_sucesso_claro.png) | ![Realce e Tab](docs/design/final/v24_realce_autocompletar_claro.png) |
 | **Campo Comando (2.4)** — a resposta numa linha e o console com as últimas | **Realce e Tab** — cada token com a sua cor; o nome vira o CPF; "15:0" em vermelho |
 | ![Erro léxico](docs/design/final/v24_erro_lexico_claro_1366x670.png) | ![Erro sintático](docs/design/final/v24_erro_sintatico_claro_1366x670.png) |
 | **[Léxico]** "AB12345" não é uma placa, com o ^ na coluna 13 | **[Sintático]** comando desconhecido — "Você quis dizer entrada?" |
 | ![Erro semântico](docs/design/final/v24_erro_semantico_escuro_1366x670.png) | ![Abre o mesmo diálogo](docs/design/final/v24_comando_dialogo_claro_1366x670.png) |
-| **[Semântico]** a pessoa já está no campus (RN05), no tema escuro | O comando **abre o mesmo diálogo** do formulário ("Vai entrar de carro?") |
+| **[Semântico]** a pessoa já está no campus (RN05), no tema escuro | O comando **abre o mesmo diálogo** do formulário ("Vai entrar com o veículo?") |
 | ![Modo didático: tokens](docs/design/final/v24_didatico_tokens_claro_1366x670.png) | ![Modo didático: árvore](docs/design/final/v24_didatico_arvore_claro_1366x670.png) |
 | **Modo didático › Tokens** — lexema, token, valor (o caminho do autômato da placa) e coluna | **Modo didático › Árvore** — o nó com erro em vermelho (placa desativada, RN12) |
 | ![Modo didático: símbolos](docs/design/final/v24_didatico_simbolos_escuro_1366x670.png) | ![Modo didático: checagens](docs/design/final/v24_didatico_checagens_claro_1366x670.png) |
@@ -322,9 +322,9 @@ Comando, e nos anteriores à 2.3, a página Bloqueios.
 | ![Calendário](docs/design/final/r2_calendario.png) | ![Relógio](docs/design/final/r2_relogio_horas.png) |
 | **Calendário** — clique no campo de data | **Relógio** — horas em dois anéis, depois os minutos |
 | ![Saiu com o veículo?](docs/design/final/r2_saiu_com_o_veiculo.png) | ![Veículos no estacionamento](docs/design/final/v23_movimento_veiculos_claro.png) |
-| **Saiu com o veículo?** — sair de carro ou a pé | **Movimento › Veículos** — os carros no estacionamento |
-| ![Carro no estacionamento](docs/design/final/r2_carro_no_estacionamento_1366x670.png) | ![Histórico de visitas](docs/design/final/r2_pessoas_historico.png) |
-| **De volta, a pé** — o carro dela continua no estacionamento | **Pessoas** — histórico de visitas na ficha |
+| **Saiu com o veículo?** — sair com o veículo ou a pé | **Movimento › Veículos** — os veículos no estacionamento |
+| ![Veículo no estacionamento](docs/design/final/r2_carro_no_estacionamento_1366x670.png) | ![Histórico de visitas](docs/design/final/r2_pessoas_historico.png) |
+| **De volta, a pé** — o veículo dela continua no estacionamento | **Pessoas** — histórico de visitas na ficha |
 | ![Lista ordenada](docs/design/final/r2_pessoas_ordenada.png) | ![Senha no retroativo](docs/design/final/r2_autorizacao_senha_admin.png) |
 | **Pessoas** — ordenada pelo cabeçalho (▲ ▼) | **Dia que já fechou** — só com a senha, mesmo para o administrador |
 | ![Pendências com veículo](docs/design/final/r2_pendencias_com_veiculo.png) | ![Funcionamento](docs/design/final/r2_config_funcionamento_1366x670.png) |
@@ -333,20 +333,20 @@ Comando, e nos anteriores à 2.3, a página Bloqueios.
 | **Modo noturno** — Entrada e saída no tema escuro | **Modo noturno** — Painel, com a barra de título escura |
 | ![Login no tema escuro](docs/design/final/escuro_login.png) | ![Menu da conta](docs/design/final/escuro_menu_tema.png) |
 | **Modo noturno** — o login segue o tema do Windows | **Menu da conta** — Claro, Escuro ou Seguir o Windows |
-| ![Vai levar o carro?](docs/design/final/v22_vai_levar_o_carro_claro.png) | ![Quem pode retirar](docs/design/final/v23_pessoas_veiculo_claro.png) |
-| **Vai levar o carro?** — quem está na lista leva o carro sem senha (RN35) | **Pessoas › Veículo** — quem pode retirar o carro |
-| ![Carro esquecido](docs/design/final/v22_carro_esquecido_claro.png) | ![Exceções](docs/design/final/v23_excecoes_claro.png) |
-| **Carro esquecido** e **Estacionamento 3/50** antes do fechamento (RN36, RN37) | **Usuários › Exceções** — tudo o que passou por cima da regra |
+| ![Vai levar o veículo?](docs/design/final/v22_vai_levar_o_carro_claro.png) | ![Quem pode retirar](docs/design/final/v23_pessoas_veiculo_claro.png) |
+| **Vai levar o veículo?** — quem está na lista leva o veículo sem senha (RN35) | **Pessoas › Veículo** — quem pode retirar o veículo |
+| ![Veículo esquecido](docs/design/final/v22_carro_esquecido_claro.png) | ![Exceções](docs/design/final/v23_excecoes_claro.png) |
+| **Veículo esquecido** e **Estacionamento 3/50** antes do fechamento (RN36, RN37) | **Usuários › Exceções** — tudo o que passou por cima da regra |
 | ![Códigos de recuperação](docs/design/final/v22_codigos_de_recuperacao_claro.png) | ![Esqueci a senha](docs/design/final/v22_login_esqueci_a_senha_claro.png) |
 | **Códigos de recuperação** — aparecem uma vez (RN38) | **Esqueci a senha** — com um código de uso único |
-| ![Dois carros: entrada](docs/design/final/v23_dois_carros_entrada_claro.png) | ![Dois carros: saída](docs/design/final/v23_dois_carros_saida_claro.png) |
-| **Dois carros** — o aviso na entrada com outro carro (RN40) | **Com qual carro está saindo?** — uma pergunta só (ABC-1234 é placa antiga) |
+| ![Dois veículos: entrada](docs/design/final/v23_dois_carros_entrada_claro.png) | ![Dois veículos: saída](docs/design/final/v23_dois_carros_saida_claro.png) |
+| **Dois veículos** — o aviso na entrada com outro veículo (RN40) | **Com qual veículo está saindo?** — uma pergunta só (ABC-1234 é placa antiga) |
 | ![Guarita travada](docs/design/final/v22_guarita_travada_escuro.png) | ![Vagas](docs/design/final/v22_config_vagas_claro_1366x670.png) |
 | **Ausentar** — guarita travada, o rascunho fica guardado | **Configurações** — vagas e "Bloquear quando lotado" (notebook 1366×670) |
 | ![O veículo só sai com o dono](docs/design/final/r5_veiculo_so_sai_com_o_dono_claro.png) | ![Senha do administrador](docs/design/final/r5_senha_do_administrador_claro.png) |
-| **O veículo só sai com o dono** — o dono está fora do campus | **Senha do administrador** — libera o carro, com justificativa (contador 68/200) |
-| ![Dono fora do campus](docs/design/final/r5_veiculos_dono_fora_escuro_1366x670.png) | ![De carro ou a pé?](docs/design/final/r5_entrada_de_carro_ou_a_pe_claro.png) |
-| **Movimento › Veículos** — "Dono fora do campus" (notebook, tema escuro) | **De carro ou a pé?** — na entrada de quem tem placa cadastrada |
+| **O veículo só sai com o dono** — o dono está fora do campus | **Senha do administrador** — libera o veículo, com justificativa (contador 68/200) |
+| ![Dono fora do campus](docs/design/final/r5_veiculos_dono_fora_escuro_1366x670.png) | ![Com o veículo ou a pé?](docs/design/final/r5_entrada_de_carro_ou_a_pe_claro.png) |
+| **Movimento › Veículos** — "Dono fora do campus" (notebook, tema escuro) | **Com o veículo ou a pé?** — na entrada de quem tem placa cadastrada |
 
 **Antes × depois** (a mesma tela na versão 1 e na 2.0):
 
@@ -523,9 +523,9 @@ usa linhas mais baixas para mostrar mais visitas. Prints em
   - campo **Comando** no topo (atalhos **F2** e **Ctrl+K**, no lugar da
     antiga Saída rápida): aceita a [linguagem de
     comandos](#linguagem-de-comandos-compiladores) e, como antes, **só o CPF
-    ou só a placa** + Enter dão a saída. Pela placa sai o carro: se o dono
+    ou só a placa** + Enter dão a saída. Pela placa sai o veículo: se o dono
     (o responsável) está no campus, a pergunta se ele saiu junto (sai os
-    dois, sem senha); placa de carro que não está no estacionamento é
+    dois, sem senha); placa de veículo que não está no estacionamento é
     recusada, nunca dá a saída da pessoa;
   - cartão **Movimento**, no Controle de acesso: o título numa linha
     própria (com o status ao lado: "6 entradas hoje · 5 no campus"), as
@@ -543,49 +543,49 @@ usa linhas mais baixas para mostrar mais visitas. Prints em
     estacionamento**, **Dono fora do campus** ou **Veículo pendente**) e se
     o responsável está no campus ou fora;
   - **veículo com estadia própria**: quem entra com placa abre a estadia do
-    carro; a mesma placa não entra de novo enquanto ele estiver lá. Na saída
-    de quem tem carro no estacionamento, a pergunta **"Saiu com o veículo
-    ABC-1234?"** — *Saiu de carro* ou *Saiu a pé — o carro fica*. Quem volta
-    vê a faixa **"O carro ABC-1234 está no estacionamento desde 08:00"**
-    (ele é o dono e pode sair com o carro) e entra a pé; na próxima saída, a
+    veículo; a mesma placa não entra de novo enquanto ele estiver lá. Na saída
+    de quem tem veículo no estacionamento, a pergunta **"Saiu com o veículo
+    ABC-1234?"** — *Saiu com o veículo* ou *Saiu a pé — o veículo fica*. Quem volta
+    vê a faixa **"O veículo ABC-1234 está no estacionamento desde 08:00"**
+    (ele é o dono e pode sair com o veículo) e entra a pé; na próxima saída, a
     pergunta de novo;
-  - **dois carros da mesma pessoa** (RN40): quem já tem carro no
+  - **dois veículos da mesma pessoa** (RN40): quem já tem veículo no
     estacionamento e entra com outro vê **"Carla já tem o BRA2E19 no
     estacionamento desde 08:20"** — *Entrar — ficam os dois*, *O BRA2E19 já
     saiu* (corrige o esquecimento da guarita com a senha do administrador)
-    ou Cancelar; até 2 carros por pessoa, o terceiro só com a senha. Na
-    saída, uma pergunta só: **"Com qual carro Carla está saindo?"**, com um
-    botão por placa (e o horário de entrada) e *A pé — os carros ficam*; sai
-    um carro com a pessoa e o outro segue as regras do carro que fica;
+    ou Cancelar; até 2 veículos por pessoa, o terceiro só com a senha. Na
+    saída, uma pergunta só: **"Com qual veículo Carla está saindo?"**, com um
+    botão por placa (e o horário de entrada) e *A pé — os veículos ficam*; sai
+    um veículo com a pessoa e o outro segue as regras do veículo que fica;
   - **o veículo só sai com o dono** (RN32): sem o dono — ele está fora do
-    campus, fica no campus ("Só o carro saiu") ou é outra pessoa que sai com
-    o carro — aparece **"O veículo só sai com o dono"** (com o nome e o CPF
+    campus, fica no campus ("Só o veículo saiu") ou é outra pessoa que sai com
+    o veículo — aparece **"O veículo só sai com o dono"** (com o nome e o CPF
     do dono, mascarado para o porteiro) e, se o porteiro chamar um
     administrador, o diálogo pede a **senha** dele e a justificativa (o
     administrador logado também redigita a própria senha). Fica no histórico
     como **"Veículo saiu sem o dono"**. O banco confere de novo: nenhum
     caminho (saída, placa, correção, exclusão, desfazer, importação,
-    Encerrar o dia) tira um carro sem o dono sem essa autorização;
+    Encerrar o dia) tira um veículo sem o dono sem essa autorização;
   - **quem pode retirar o veículo** (RN35): quem está na lista da placa de
-    um carro no estacionamento, no campus a pé e não desativado, ouve na saída
-    (pelo CPF, pelo Movimento ou pela placa do carro) **"Vai levar o carro
-    BRA2E19 de Carla?"** — *Sim, leva o carro* (sai sem senha, "Veículo saiu
+    um veículo no estacionamento, no campus a pé e não desativado, ouve na saída
+    (pelo CPF, pelo Movimento ou pela placa do veículo) **"Vai levar o veículo
+    BRA2E19 de Carla?"** — *Sim, leva o veículo* (sai sem senha, "Veículo saiu
     com autorizado" no histórico) ou *Não*. O Desfazer devolve a pessoa e o
-    carro. A lista Veículos tem a coluna **Pode retirar**;
+    veículo. A lista Veículos tem a coluna **Pode retirar**;
   - **lotação** (RN37): com vagas definidas em Configurações, o cabeçalho
-    mostra **"Estacionamento 47/50"**; a entrada de carro com ele lotado
+    mostra **"Estacionamento 47/50"**; a entrada de veículo com ele lotado
     avisa e pede confirmação ou, com "Bloquear quando lotado", a senha do
     administrador;
-  - **de carro ou a pé?** (RN34): na entrada de quem tem placa cadastrada (o
+  - **com o veículo ou a pé?** (RN34): na entrada de quem tem placa cadastrada (o
     CPF preenche a placa e ninguém mexe nela), a pergunta **"Fulano vai
-    entrar de carro?"** com a placa desenhada — *De carro — ABC-1234* (abre a
-    estadia), *A pé* (sem placa) ou *Com outro carro* (volta ao campo Placa).
-    O Enter escolhe *De carro* se a última visita foi de carro, senão *A pé*.
-    Quem tem **mais de um carro** (RN47) vê um botão *De carro* para cada
+    entrar com o veículo?"** com a placa desenhada — *Com o veículo — ABC-1234* (abre a
+    estadia), *A pé* (sem placa) ou *Com outro veículo* (volta ao campo Placa).
+    O Enter escolhe *Com o veículo* se a última visita foi com veículo, senão *A pé*.
+    Quem tem **mais de um veículo** (RN47) vê um botão *Com o veículo* para cada
     placa do cadastro (os que já estão no estacionamento não aparecem), e o
-    campo Placa avisa "2 carros no cadastro". Vir com um carro que não estava
+    campo Placa avisa "2 veículos no cadastro". Vir com um veículo que não estava
     no cadastro guarda a placa nele.
-    Não pergunta se a placa foi digitada ou apagada à mão, se o carro já está
+    Não pergunta se a placa foi digitada ou apagada à mão, se o veículo já está
     no estacionamento ou se a pessoa não tem placa cadastrada. Vale também
     para quem vem da página Pessoas ("Registrar entrada");
   - **tamanho máximo** em todos os campos (RN33): a digitação para no
@@ -597,13 +597,13 @@ usa linhas mais baixas para mostrar mais visitas. Prints em
     pendentes** depois do fechamento (o administrador tem o atalho **Encerrar
     o dia**) e, nos últimos 30 minutos antes de fechar, **"Campus fecha às
     23:00 (em 20 min) · 5 no campus"** (sem caixa de diálogo, não atrapalha o
-    uso) e, na mesma janela, **"2 carros com o dono fora do campus —
+    uso) e, na mesma janela, **"2 veículos com o dono fora do campus —
     fechamento às 23:00"** com o link "Ver veículos" (RN36);
   - "Corrigir" abre a janela **Corrigir registro** (mesmas validações do
     cadastro; o histórico guarda o que mudou e quem mudou). Se outra estação
     mudou a visita enquanto a janela estava aberta (ex.: deu a saída), a
     correção é recusada sem gravar nada. "Excluir" só aparece para o
-    administrador (RN02); o carro que a visita trouxe e que ainda está no
+    administrador (RN02); o veículo que a visita trouxe e que ainda está no
     estacionamento **continua lá** (a confirmação avisa; ele sai pela placa).
 - **Pessoas**, com três subabas:
   - **Ativas**: lista com busca e situação (no campus, fora), **ordenada
@@ -632,17 +632,17 @@ usa linhas mais baixas para mostrar mais visitas. Prints em
   **Visitas** (o histórico dela, da mais recente para a mais antiga:
   entrada, saída, duração, tipo e situação, com o nome e o celular da
   época quando eram outros; desde a 3.5, também **como entrou e saiu**:
-  "Entrou de carro (BRA2E19) · saiu de carro", "Entrou de carro (BRA2E19) ·
-  saiu a pé, o carro ficou no estacionamento", "Entrou a pé · saiu a pé" ou,
-  para quem levou o carro de outra pessoa (RN35), "Entrou a pé · saiu com o
-  carro RIO3F45, de Carla Souza") e **Veículo** ("Quem pode retirar" o carro da
+  "Entrou com o veículo (BRA2E19) · saiu com o veículo", "Entrou com o veículo (BRA2E19) ·
+  saiu a pé, o veículo ficou no estacionamento", "Entrou a pé · saiu a pé" ou,
+  para quem levou o veículo de outra pessoa (RN35), "Entrou a pé · saiu com o
+  veículo RIO3F45, de Carla Souza") e **Veículo** ("Quem pode retirar" o veículo da
   placa dela, com validade opcional; Adicionar e Validade — o porteiro só
   com o dono no campus — e Remover; e, para o administrador, "Desativar
-  placa"). Quem tem mais de um carro (RN47) tem a linha **Carro**, um botão
+  placa"). Quem tem mais de um veículo (RN47) tem a linha **Veículo**, um botão
   por placa: a placa desenhada, a lista de quem pode retirar e o Desativar
-  placa passam a falar do carro escolhido (o desativado fica em vermelho).
+  placa passam a falar do veículo escolhido (o desativado fica em vermelho).
   Desde a 3.6, a seção **Encomendas**: "Quem pode retirar as encomendas"
-  da pessoa (como a do carro, com validade; o porteiro só cadastra com a
+  da pessoa (como a do veículo, com validade; o porteiro só cadastra com a
   pessoa na unidade) e as encomendas dela que aguardam retirada.
 - **Painel**: no campus agora, entradas de hoje, permanência média,
   **veículos no estacionamento** (com os pendentes, ou o total de visitas com
@@ -654,7 +654,7 @@ usa linhas mais baixas para mostrar mais visitas. Prints em
   página que o navegador imprime ou salva em PDF.
   Desde a 3.6, o Painel tem **abas**: **Visão geral** (o que está acima),
   **Veículos** (no estacionamento, entradas e saídas de hoje, pendentes, o
-  carro há mais tempo, saídas com autorizado; carros por tipo e entradas
+  veículo há mais tempo, saídas com autorizado; veículos por tipo e entradas
   por dia ou por hora), **Entregas** (aguardando, recebidas e retiradas
   hoje, espera média; quem mais recebe e encomendas por dia), **Chaves**
   (emprestadas agora, empréstimos e devoluções de hoje, a que está fora há
@@ -667,7 +667,7 @@ usa linhas mais baixas para mostrar mais visitas. Prints em
   nome e o perfil, ativar/desativar, redefinir senha) com a atividade do sistema e filtro, e
   **Exceções** (V4): tudo o que passou por cima de uma regra no período —
   horário, retroativo, mais de 24 h, veículo sem o dono, veículo com
-  autorizado, lotação com senha, carro que já tinha saído, terceiro carro,
+  autorizado, lotação com senha, veículo que já tinha saído, terceiro veículo,
   saídas automáticas e código de recuperação
   usado — com os filtros período, tipo e quem autorizou, a pessoa com o CPF
   mascarado e **Exportar CSV** (registrado no histórico).
@@ -755,8 +755,8 @@ um visitante às 08:00 num domingo com evento 18:00–23:00 é exceção.
 - **Encerrar o dia** (administrador): dá a saída de todas as pendentes, de uma
   vez, no prazo de cada uma (fechamento + tolerância), depois de confirmar;
   cada uma fica no histórico como "Saída automática (encerramento)". Os
-  **carros não saem** com o Encerrar o dia: o carro está fisicamente lá.
-- **Veículo pendente**: o carro ainda no estacionamento depois do prazo do
+  **veículos não saem** com o Encerrar o dia: o veículo está fisicamente lá.
+- **Veículo pendente**: o veículo ainda no estacionamento depois do prazo do
   responsável (fechamento + tolerância da categoria dele) aparece na faixa de
   pendências e na lista de veículos; sai só pela placa (saída rápida ou
   lista de veículos). Toda saída de veículo fica no histórico.
@@ -804,8 +804,8 @@ confere que ela é a mesma do código e que é **LL(1)**.
 
 ```
 entrada 529.982.247-25 aluno placa ABC1D23
-saida 52998224725 sem carro
-ABC1D23                                         (só a placa = saída do carro)
+saida 52998224725 sem veiculo
+ABC1D23                                         (só a placa = saída do veículo)
 cadastrar 111.444.777-35 visitante nome "Bruno Almeida" cel 31987651234 empresa "Alfa Ltda"
 entrada 390.533.447-05 professor nome "Carla Nogueira" cel 31987654321 empresa "UNA" motivo "Aula"
 desativar placa ABC1D23 motivo "furto no estacionamento"
@@ -815,17 +815,17 @@ buscar maria visitante semana
 | Comando | Exemplo | Faz | Quem |
 |---|---|---|---|
 | `entrada` | `entrada 529.982.247-25 aluno placa ABC1D23` | Registra a entrada | todos |
-| `saida` | `saida 52998224725` · `saida placa ABC1D23` · `saida 52998224725 sem carro` | Saída da pessoa ou do carro (`placa X`: com qual carro; `as 14:05`: horário de hoje que já passou) | todos |
+| `saida` | `saida 52998224725` · `saida placa ABC1D23` · `saida 52998224725 sem veiculo` | Saída da pessoa ou do veículo (`placa X`: com qual veículo; `as 14:05`: horário de hoje que já passou) | todos |
 | *(implícito)* | `52998224725` · `ABC1D23` | Só o CPF ou só a placa = `saida` (a antiga Saída rápida) | todos |
-| `cadastrar` | `cadastrar 111.444.777-35 visitante nome "Bruno Almeida" cel 31987651234 empresa "Alfa Ltda" [placa ABC1D23 placa NEY4829]` | Nova pessoa, sem entrada (RN41); um `placa` por carro (RN47) | todos |
-| `editar` | `editar 11144477735 cel 31999990000 tipo professor` · `editar 11144477735 placa NEY4829 sem placa ABC1D23` | Muda nome, celular ou tipo; `placa X` inclui um carro e `sem placa X` tira (RN47) | todos |
+| `cadastrar` | `cadastrar 111.444.777-35 visitante nome "Bruno Almeida" cel 31987651234 empresa "Alfa Ltda" [placa ABC1D23 placa NEY4829]` | Nova pessoa, sem entrada (RN41); um `placa` por veículo (RN47) | todos |
+| `editar` | `editar 11144477735 cel 31999990000 tipo professor` · `editar 11144477735 placa NEY4829 sem placa ABC1D23` | Muda nome, celular ou tipo; `placa X` inclui um veículo e `sem placa X` tira (RN47) | todos |
 | `excluir` | `excluir 11144477735` | Exclui quem nunca teve visita (RN42) | admin |
 | `desativar` | `desativar 11144477735 motivo "agressão ao porteiro"` | Pessoa ou veículo não entra (RN12) | admin |
 | `reativar` | `reativar placa ABC1D23` | Encerra a desativação | admin |
-| `situacao` | `situacao 52998224725` | Dentro ou fora, desde quando, carro, desativado | todos |
+| `situacao` | `situacao 52998224725` | Dentro ou fora, desde quando, veículo, desativado | todos |
 | `dentro` | `dentro visitante` | Quem está no campus agora | todos |
 | `buscar` | `buscar ABC1D23 de 01/10/2026 ate 15/10/2026` | Procura no histórico (tipo e período opcionais) | todos |
-| `pendentes` | `pendentes` | Saídas pendentes, tempo excedido, carro com o dono fora | todos |
+| `pendentes` | `pendentes` | Saídas pendentes, tempo excedido, veículo com o dono fora | todos |
 | `ajuda` | `ajuda entrada` | Mostra a regra da gramática e os exemplos | todos |
 
 Maiúsculas e acentos tanto faz (`SAÍDA`, `situação`, `até`) e os tipos
@@ -845,7 +845,7 @@ aceitam o plural (`visitantes`).
 - **Execução** (`executor.py`): o comando é **só outra porta** (RN46). Ele
   monta o mesmo registro do formulário e passa pelas mesmas funções e pelo
   mesmo `Banco`; quando falta o que o formulário perguntaria ("Vai entrar de
-  carro?", "Com qual carro está saindo?", a senha do administrador), abre o
+  veículo?", "Com qual veículo está saindo?", a senha do administrador), abre o
   **mesmo diálogo**. Um teste compara o banco do comando com o do
   formulário.
 - **Erros por fase**, no console (recolhível, com as últimas respostas):
@@ -993,7 +993,7 @@ danificado):
 | `portaria/tela_edicao.py` | Janela "Corrigir registro" com o histórico do registro |
 | `portaria/tela_autorizacao.py` | Diálogo "Autorização do administrador" (exceções de horário) |
 | `portaria/tela_configuracoes.py` | Configurações dos horários de acesso e Dados e privacidade (só administrador) |
-| `portaria/tela_veiculo.py` | Perguntas "Saiu com o veículo?", "Saiu junto?" e "Vai levar o carro?" |
+| `portaria/tela_veiculo.py` | Perguntas "Saiu com o veículo?", "Saiu junto?" e "Vai levar o veículo?" |
 | `portaria/seletor_data.py` | Calendário e relógio dos campos de data e hora (Canvas) |
 | `portaria/tela_senha.py` | Janela "Trocar minha senha" |
 | `portaria/tela_aparencia.py` | Página Aparência (3.5): cor da barra lateral e dos botões, tema e letra, cada opção com prévia |
@@ -1015,6 +1015,19 @@ danificado):
 | `entrega/` | O que vai para a faculdade (Word com capa, prints, .exe) — local, fora do git |
 
 ## Versões
+
+**3.6.2** (04/12/2026) — **"veículo" no lugar de "carro"** (pedido
+do aluno, a partir do Movimento › Veículos, que dizia "duplo clique registra a
+saída do carro"): todo texto do programa passou a falar em veículo — perguntas
+("Vai entrar com o veículo?", "Saiu com o veículo", "Com qual veículo está
+saindo?"), faixas, mensagens, a ficha da pessoa, o Painel, o relatório de
+exceções e a linguagem de comandos. Nela, "a pé" é `sem veiculo` (ou `sem
+veículo`); o `sem carro` de antes continua valendo, como sinônimo. O evento
+"Terceiro carro da mesma pessoa liberado", gravado até a 3.6.1, continua no
+histórico como estava (o histórico encadeado não se reescreve) e aparece nas
+exceções como "Terceiro veículo"; os novos já se gravam com "veículo". Um
+teste varre todos os textos do programa e falha se "carro" voltar (CT-164).
+Sem mudança no banco.
 
 **3.6.1** (30/11/2026) — **correção**: no Controle de acesso, o
 link **Console** (embaixo do campo Comando) abria o console na página

@@ -270,7 +270,10 @@ LOTACAO_LIBERADA = "Estacionamento lotado liberado"           # com a senha
 LOTACAO_CONFIRMADA = "Entrada com estacionamento lotado"      # só o aviso
 # RN40: dois carros da mesma pessoa
 CARRO_JA_SAIU = "Saída de veículo corrigida (já tinha saído)"
-OUTRO_CARRO_LIBERADO = "Terceiro carro da mesma pessoa liberado"
+OUTRO_CARRO_LIBERADO = "Terceiro veículo da mesma pessoa liberado"
+# (3.6.2: até a 3.6.1 o evento se chamava assim; o histórico encadeado
+# não se reescreve, então o nome antigo continua valendo nas exceções)
+OUTRO_CARRO_LIBERADO_ATE_361 = "Terceiro carro da mesma pessoa liberado"
 # RN38: códigos de recuperação do administrador (o código nunca vai ao
 # histórico, só quantos restam)
 CODIGOS_GERADOS = "Códigos de recuperação gerados"
@@ -287,6 +290,7 @@ RECUPERACAO_RECUSADA = "Recuperação de senha recusada"
 ACOES_DE_EXCECAO = (EXCECAO_AUTORIZADA, VEICULO_SEM_DONO,
                     VEICULO_COM_AUTORIZADO, LOTACAO_LIBERADA,
                     CARRO_JA_SAIU, OUTRO_CARRO_LIBERADO,
+                    OUTRO_CARRO_LIBERADO_ATE_361,
                     SAIDA_AUTOMATICA_ENCERRAMENTO,
                     SAIDA_AUTOMATICA_ATUALIZACAO, CODIGO_RECUPERACAO_USADO)
 TROCA_DE_SENHA_PENDENTE = ("Defina a sua senha antes de continuar: saia e "
@@ -1635,7 +1639,7 @@ class Banco(ModulosMixin, PainelMixin):
                 for placa in placas:
                     self._evento(con, autor, "Veículo mantido no estacionamento",
                                  f"Placa {formatar_placa(placa)}: a visita #{i} "
-                                 f"de {nome} foi excluída e o carro continua no "
+                                 f"de {nome} foi excluída e o veículo continua no "
                                  "estacionamento (sai pela placa).")
                 self._evento(con, autor, "Exclusão de registro",
                              f"#{i} {nome}, CPF {mascarar_cpf(cpf)}, entrada "
@@ -1817,9 +1821,9 @@ class Banco(ModulosMixin, PainelMixin):
             (agora, autor, cpf, placa)).rowcount
         self._evento(con, autor, "Dados de pessoa alterados",
                      f"{nome} (pessoa #{pessoa}): placa {formatar_placa(placa)} "
-                     f"tirada dos carros na correção da visita #{id_registro} "
+                     f"tirada dos veículos na correção da visita #{id_registro} "
                      "(nenhuma outra visita usou essa placa)"
-                     + (f"; {removidos} autorizado(s) a retirar o carro "
+                     + (f"; {removidos} autorizado(s) a retirar o veículo "
                         "removido(s)" if removidos else ""), id_registro)
 
     def veiculo_sem_dono_na_correcao(self, id_registro, novo):
@@ -1853,14 +1857,14 @@ class Banco(ModulosMixin, PainelMixin):
         if estadia is not None and antes["saida"]:
             placa = formatar_placa(estadia["placa"])
             if not novo["placa"]:
-                achados.append(f"a placa {placa} seria apagada e o carro "
+                achados.append(f"a placa {placa} seria apagada e o veículo "
                                "sairia do estacionamento sem o dono.")
             elif novo["placa"] != estadia["placa"]:
                 achados.append(f"a placa {placa} seria trocada por "
-                               f"{formatar_placa(novo['placa'])} e o carro "
+                               f"{formatar_placa(novo['placa'])} e o veículo "
                                "sairia do estacionamento sem o dono.")
             if novo["cpf"] != antes["cpf"]:
-                achados.append(f"o carro {placa}, que ficou no "
+                achados.append(f"o veículo {placa}, que ficou no "
                                "estacionamento, passaria para outro dono.")
             achados = [(texto, estadia["placa"]) for texto in achados]
         if novo["cpf"] != antes["cpf"] and not novo["saida"]:
@@ -1868,7 +1872,7 @@ class Banco(ModulosMixin, PainelMixin):
                     "SELECT placa FROM estadias_veiculo WHERE saida = '' AND "
                     "cpf = ? AND registro_id IS NOT ?", (novo["cpf"], id_registro)):
                 achados.append((f"{novo['nome']} passaria a constar no campus "
-                                f"como dono do carro {formatar_placa(placa)}, "
+                                f"como dono do veículo {formatar_placa(placa)}, "
                                 "que está no estacionamento, e poderia sair "
                                 "com ele.", placa))
         return achados
@@ -2017,21 +2021,21 @@ class Banco(ModulosMixin, PainelMixin):
         placa = formatar_placa(registro["placa"])
         if config.bloquear_lotado:
             if autorizacao is None or not autorizacao.get("com_senha"):
-                raise ErroDados(f"{regra}.\nA entrada do carro {placa} só "
+                raise ErroDados(f"{regra}.\nA entrada do veículo {placa} só "
                                 "passa com a senha de um administrador.")
             cls._conferir_autorizacao(con, autorizacao)
             cls._evento(con, autorizacao["autorizado_por"], LOTACAO_LIBERADA,
-                        f"#{id_registro} {registro['nome']}: entrada do carro "
+                        f"#{id_registro} {registro['nome']}: entrada do veículo "
                         f"{placa} com o {regra[0].lower()}{regra[1:]}. "
                         f"Justificativa: {autorizacao['justificativa']}. "
                         f"Operador: {autor or AUTOR_SISTEMA}. Senha do "
                         "administrador conferida.", id_registro)
             return
         if not confirmado:
-            raise ErroDados(f"{regra}.\nConfirme a entrada do carro {placa} "
+            raise ErroDados(f"{regra}.\nConfirme a entrada do veículo {placa} "
                             "mesmo assim.")
         cls._evento(con, autor, LOTACAO_CONFIRMADA,
-                    f"#{id_registro} {registro['nome']}: carro {placa} entrou "
+                    f"#{id_registro} {registro['nome']}: veículo {placa} entrou "
                     f"com o {regra[0].lower()}{regra[1:]} (aviso confirmado).",
                     id_registro)
 
@@ -2043,10 +2047,10 @@ class Banco(ModulosMixin, PainelMixin):
         administrador; vai ao relatório de exceções."""
         estadia = cls._estadia_aberta(con, "id", id_estadia)
         if estadia is None:
-            raise ErroDados("Esse carro já não está no estacionamento.\n"
+            raise ErroDados("Esse veículo já não está no estacionamento.\n"
                             "Atualize a tela e tente de novo.")
         if estadia["cpf"] != registro["cpf"]:
-            raise ErroDados("Só o carro da própria pessoa pode ser marcado "
+            raise ErroDados("Só o veículo da própria pessoa pode ser marcado "
                             "como já saído na entrada dela.")
         cls._conferir_autorizacao_veiculo(con, autorizacao, estadia["placa"])
         entrada = con.execute("SELECT entrada FROM estadias_veiculo WHERE "
@@ -2078,12 +2082,12 @@ class Banco(ModulosMixin, PainelMixin):
         placas = ", ".join(formatar_placa(p) for p in abertos)
         if autorizacao is None or not autorizacao.get("com_senha"):
             raise ErroDados(
-                f"{registro['nome']} já tem {len(abertos)} carros no "
-                f"estacionamento ({placas}).\nOutro carro só entra com a "
+                f"{registro['nome']} já tem {len(abertos)} veículos no "
+                f"estacionamento ({placas}).\nOutro veículo só entra com a "
                 "senha de um administrador.")
         cls._conferir_autorizacao(con, autorizacao)
         cls._evento(con, autorizacao["autorizado_por"], OUTRO_CARRO_LIBERADO,
-                    f"#{id_} {registro['nome']}: entrou com o carro "
+                    f"#{id_} {registro['nome']}: entrou com o veículo "
                     f"{formatar_placa(registro['placa'])} tendo {placas} no "
                     f"estacionamento. Justificativa: "
                     f"{autorizacao['justificativa']}. Operador: "
@@ -2324,7 +2328,7 @@ class Banco(ModulosMixin, PainelMixin):
             if placa and placa != principal and con.execute(
                     "SELECT 1 FROM placas_pessoa WHERE pessoa_id = ? AND "
                     "placa = ?", (id_dono, placa)).fetchone() is None:
-                raise ErroDados(f"O carro {formatar_placa(placa)} não está "
+                raise ErroDados(f"O veículo {formatar_placa(placa)} não está "
                                 f"no cadastro de {nome_dono}.")
             placa = placa or principal
             presente = con.execute("SELECT 1 FROM registros WHERE cpf = ? "
@@ -2343,7 +2347,7 @@ class Banco(ModulosMixin, PainelMixin):
                            "AND cpf = ? AND ativo = 1",
                            (placa, cpf)).fetchone():
                 raise ErroDados(f"{nome} já está na lista de quem pode "
-                                f"retirar o carro {formatar_placa(placa)}.")
+                                f"retirar o veículo {formatar_placa(placa)}.")
             cursor = con.execute(
                 "INSERT INTO autorizados_veiculo (placa, dono_cpf, cpf, nome, "
                 "valido_ate, dono_presente, criado_por, criado_em) VALUES "
@@ -2374,7 +2378,7 @@ class Banco(ModulosMixin, PainelMixin):
                          id_autorizado))
             self._evento(con, autor, AUTORIZADO_REMOVIDO,
                          f"Placa {formatar_placa(linha[0])}: {linha[1]} (CPF "
-                         f"{linha[2]}) não pode mais retirar o carro.")
+                         f"{linha[2]}) não pode mais retirar o veículo.")
 
     def alterar_validade_autorizado(self, id_autorizado, valido_ate, autor):
         """
@@ -3081,7 +3085,7 @@ class Banco(ModulosMixin, PainelMixin):
             self._evento(con, autor, PESSOA_EXCLUIDA,
                          f"{nome} (CPF {mascarar_cpf(cpf)}, pessoa "
                          f"#{id_pessoa}): cadastro sem visitas"
-                         + (f"; {removidos} autorizado(s) a retirar o carro "
+                         + (f"; {removidos} autorizado(s) a retirar o veículo "
                             "removido(s)" if removidos else ""))
 
     def atualizar_pessoa(self, id_pessoa, nome, celular, placa, tipo, autor=None,
@@ -3137,7 +3141,7 @@ class Banco(ModulosMixin, PainelMixin):
                             if novas else "")
                          + (f"; placa(s) tirada(s): {', '.join(tiradas)}"
                             if tiradas else "")
-                         + (f"; {removidos} autorizado(s) a retirar o carro "
+                         + (f"; {removidos} autorizado(s) a retirar o veículo "
                             "removido(s)" if removidos else ""))
 
     # --------------------------------------------------------------

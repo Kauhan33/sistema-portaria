@@ -176,26 +176,26 @@ def descrever_veiculo(r):
     if str(r.get("cpf", "")).startswith("X"):        # anonimizada (LGPD)
         return "Dados do veículo apagados (pessoa anonimizada)"
     placa = r.get("placa", "")
-    entrou = (f"Entrou de carro ({formatar_placa(placa)})" if placa
+    entrou = (f"Entrou com o veículo ({formatar_placa(placa)})" if placa
               else "Entrou a pé")
     if not r.get("saida"):
         return entrou
     carro = r.get("saiu_com")
     if carro is None and placa and not r.get("com_estadia", True):
-        saiu = "saiu de carro"         # antes da v8 o carro saía com a pessoa
+        saiu = "saiu com o veículo"         # antes da v8 o carro saía com a pessoa
     elif carro is None:
         saiu = "saiu a pé"
         if placa and r.get("carro_ficou"):
-            saiu += ", o carro ficou no estacionamento"
+            saiu += ", o veículo ficou no estacionamento"
     elif str(carro["cpf"]).startswith("X"):       # o dono foi anonimizado
-        saiu = "saiu com o carro de outra pessoa"
+        saiu = "saiu com o veículo de outra pessoa"
     elif carro["cpf"] != r.get("cpf"):
-        saiu = (f"saiu com o carro {formatar_placa(carro['placa'])}, de "
+        saiu = (f"saiu com o veículo {formatar_placa(carro['placa'])}, de "
                 f"{carro['nome']}")
     elif carro["placa"] == placa:
-        saiu = "saiu de carro"
+        saiu = "saiu com o veículo"
     else:
-        saiu = f"saiu com o carro {formatar_placa(carro['placa'])}"
+        saiu = f"saiu com o veículo {formatar_placa(carro['placa'])}"
     return f"{entrou} · {saiu}"
 
 
@@ -497,7 +497,7 @@ class AbaPessoas:
         # RN47: com mais de um carro, a pessoa escolhe de qual se fala
         # (a placa desenhada no alto e a lista abaixo seguem a escolha)
         self.linha_carros = tk.Frame(secao, bg=fundo)
-        tk.Label(self.linha_carros, text="Carro", font=FONTE["dica"], bg=fundo,
+        tk.Label(self.linha_carros, text="Veículo", font=FONTE["dica"], bg=fundo,
                  fg=COR["texto_3"]).pack(side="left", padx=(0, px(6)))
         self.chips_carros = {}
         self.lista_carros = None
@@ -515,7 +515,7 @@ class AbaPessoas:
         self.lbl_veiculo_dica = tk.Label(
             secao, font=FONTE["dica"], bg=fundo, fg=COR["texto_3"],
             justify="left", anchor="w", wraplength=px(320),
-            text="Levam o carro sem o dono e sem senha, se estiverem no "
+            text="Levam o veículo sem o dono e sem senha, se estiverem no "
                  "campus a pé e não estiverem desativados.")
         self.lbl_veiculo_dica.pack(fill="x", pady=(px(2), px(8)))
         self.quadro_autorizados, self.tabela_autorizados = tabela(
@@ -705,7 +705,7 @@ class AbaPessoas:
             self.seletor_ficha.definir_texto("Veículo", "Veículo")
             return
         self.lbl_veiculo.config(
-            text=f"Quem pode retirar o carro {formatar_placa(placa)}",
+            text=f"Quem pode retirar o veículo {formatar_placa(placa)}",
             font=FONTE["rotulo"], fg=COR["texto"])
         if self.compacta:       # tela baixa: a dica sai da frente
             self.lbl_veiculo_dica.pack_forget()
@@ -815,7 +815,7 @@ class AbaPessoas:
         placa = formatar_placa(a["placa"])
         if not self.app.perguntar(
                 mensagens.confirmar, "Remover da lista",
-                f"{a['nome']} não poderá mais retirar o carro {placa} sem o "
+                f"{a['nome']} não poderá mais retirar o veículo {placa} sem o "
                 "dono. A remoção fica no histórico."):
             return
         ok, _ = self.app.tentar(self.app.banco.remover_autorizado, a["id"],
@@ -1000,7 +1000,7 @@ class AbaPessoas:
                 "<<ComboboxSelected>>", lambda e: self.escolher_carro(
                     rotulos[self.lista_carros.var.get()]))
             self.lbl_quantos_carros = tk.Label(
-                self.linha_carros, text=f"{len(p['placas'])} carros",
+                self.linha_carros, text=f"{len(p['placas'])} veículos",
                 font=FONTE["dica"], bg=fundo, fg=COR["texto_3"])
             self.lbl_quantos_carros.pack(side="left", padx=(px(8), 0))
             self.linha_carros.pack(fill="x", pady=(0, px(4 if self.compacta
@@ -1795,7 +1795,7 @@ class DialogoValidade(Dialogo):
         self.aba, self.autorizado, self.encomenda = aba, autorizado, encomenda
         app = aba.app
         o_que = ("as encomendas" if encomenda
-                 else f"o carro {formatar_placa(autorizado['placa'])}")
+                 else f"o veículo {formatar_placa(autorizado['placa'])}")
         super().__init__(app.janela, "Validade da autorização",
                          f"Até quando {autorizado['nome']} pode retirar "
                          f"{o_que}. Vazio = sem prazo (até alguém "
@@ -1844,7 +1844,7 @@ class DialogoAutorizado(Dialogo):
                      f"{dono['nome']}, se estiver na unidade.")
         else:
             titulo = "Quem pode retirar"
-            texto = (f"Esta pessoa vai poder levar o carro "
+            texto = (f"Esta pessoa vai poder levar o veículo "
                      f"{formatar_placa(dono['placa'])} de {dono['nome']} sem "
                      "o dono e sem a senha do administrador, se estiver no "
                      "campus a pé.")

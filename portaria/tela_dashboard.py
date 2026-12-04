@@ -682,7 +682,7 @@ def _com(*partes):
 
 
 class SecaoVeiculos(SecaoPainel):
-    SUBTITULO = "Estacionamento agora e entradas de carro"
+    SUBTITULO = "Estacionamento agora e entradas de veículos"
     NUMEROS = [("agora", "No estacionamento"), ("hoje", "Entradas hoje"),
                ("pendentes", "Pendentes"), ("antigo", "Há mais tempo"),
                ("autorizado", "Com autorizado")]
@@ -691,7 +691,7 @@ class SecaoVeiculos(SecaoPainel):
     APOIO_RANKING = "entradas em {dias} dias"
     COLUNAS = "Entradas"
     VISOES = VISOES
-    AVISO = "Nenhum carro neste período"
+    AVISO = "Nenhum veículo neste período"
 
     def mostrar(self, r, dias):
         agora, vagas = r["no_estacionamento"], r["vagas"]

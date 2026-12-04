@@ -1112,8 +1112,8 @@ class ModulosMixin:
                        "r ON r.id = e.registro_id WHERE (r.pessoa_id = ? OR "
                        "e.pessoa_id = ?) AND e.saida = ''",
                        (id_pessoa, id_pessoa)).fetchone():
-            return (f"{linha[0]} tem um carro no estacionamento.\nRegistre a "
-                    "saída do carro antes de anonimizar.")
+            return (f"{linha[0]} tem um veículo no estacionamento.\nRegistre a "
+                    "saída do veículo antes de anonimizar.")
         return ""
 
     def anonimizar_pessoa(self, id_pessoa, justificativa, autor):
@@ -1356,7 +1356,7 @@ class ModulosMixin:
                          agora_iso, autor, tipo))
                     feito["autorizações"] += 1
                 for categoria, texto in (
-                        ("Veículo", "Carro estacionado sobre a calçada do "
+                        ("Veículo", "Veículo estacionado sobre a calçada do "
                                     "bloco A; dono avisado pelo telefone."),
                         ("Equipamento", "Cancela da entrada 2 demorando para "
                                         "abrir; chamado aberto na manutenção."),

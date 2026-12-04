@@ -560,7 +560,7 @@ def aviso_carros_esquecidos(config, estadias, agora):
     if not carros:
         return ""
     fecha = janela_atual(config, agora).fecha
-    quantos = ("1 carro" if len(carros) == 1 else f"{len(carros)} carros")
+    quantos = ("1 veículo" if len(carros) == 1 else f"{len(carros)} veículos")
     return (f"{quantos} com o dono fora do campus — fechamento às "
             f"{fecha:%H:%M}")
 

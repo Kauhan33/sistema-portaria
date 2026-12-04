@@ -62,7 +62,7 @@ class TestRegrasPuras(unittest.TestCase):
         self.assertEqual(dados_["valido_ate"], date(2026, 12, 31))
         for cpf, nome, validade, trecho in (
                 ("11111111111", "Bruno Almeida", "", "CPF inválido"),
-                (CARLA, "Carla Nogueira", "", "próprio carro"),
+                (CARLA, "Carla Nogueira", "", "próprio veículo"),
                 (BRUNO, "Bruno", "", "nome completo"),
                 (BRUNO, "Bruno " + "a" * 80, "", "no máximo"),
                 (BRUNO, "Bruno Almeida", "18/10/2026", "antes de hoje"),
@@ -343,11 +343,11 @@ class TestSaidaComAutorizadoNaTela(BaseAutorizadosNaTela):
         self.responder_veiculo = LEVA
         self.saida_rapida(BRUNO)
         self.assertEqual(self.perguntas_veiculo,
-                         ["Vai levar o carro BRA2E19 de Carla?"])
+                         ["Vai levar o veículo BRA2E19 de Carla?"])
         self.assertEqual(self.autorizacoes, [])             # sem senha
         self.assertIsNone(self.banco.estadia_aberta(placa="BRA2E19"))
         self.assertTrue(self.banco.buscar(self.bruno)["saida"])
-        self.assertIn("levou o carro BRA2E19 de Carla",
+        self.assertIn("levou o veículo BRA2E19 de Carla",
                       self.tela.lbl_aviso.cget("text"))
 
     def test_nao_sai_a_pe_e_o_carro_fica(self):
@@ -365,7 +365,7 @@ class TestSaidaComAutorizadoNaTela(BaseAutorizadosNaTela):
         self.responder_veiculo = LEVA
         self.saida_rapida("BRA2E19")
         self.assertEqual(self.perguntas_veiculo,
-                         ["Vai levar o carro BRA2E19 de Carla?"])
+                         ["Vai levar o veículo BRA2E19 de Carla?"])
         self.assertEqual(self.autorizacoes, [])
         self.assertIsNone(self.banco.estadia_aberta(placa="BRA2E19"))
         self.assertTrue(self.banco.buscar(self.bruno)["saida"])
@@ -429,7 +429,7 @@ class TestFichaQuemPodeRetirar(BaseAutorizadosNaTela):
         dialogo.nome.delete(0, "end")
         dialogo.nome.insert(0, "Carla Nogueira")
         dialogo.salvar()
-        self.assertIn("próprio carro", dialogo.lbl_erro.cget("text"))
+        self.assertIn("próprio veículo", dialogo.lbl_erro.cget("text"))
         self.assertEqual(self.banco.listar_autorizados("BRA2E19"), [])
         dialogo.fechar()
 

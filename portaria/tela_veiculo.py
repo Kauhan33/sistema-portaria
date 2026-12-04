@@ -111,26 +111,26 @@ def vai_entrar_de_carro(app, nome, placa, veio_de_carro, outras=()):
         return "primario" if valor == padrao else "secundario"
 
     if outras:
-        carros = [(f"De carro — {formatar_placa(p)}", valor, variante(valor))
+        carros = [(f"Com o veículo — {formatar_placa(p)}", valor, variante(valor))
                   for p, valor in ((placa, COM_CARRO),
                                    *((o, o) for o in outras))]
         return app.perguntar(
-            _perguntar, app, f"{primeiro} vai entrar de carro?",
+            _perguntar, app, f"{primeiro} vai entrar com o veículo?",
             # sem contar: os carros que já estão no estacionamento não
             # aparecem aqui, e "tem 4" para quem tem 5 confundia
             f"{nome} tem mais de um veículo cadastrado. Escolha com qual vai "
             "entrar; a pé, a visita fica sem placa.", placa,
             [("A pé", A_PE, variante(A_PE)),
-             ("Com outro carro", OUTRO_CARRO, "fantasma")],
+             ("Com outro veículo", OUTRO_CARRO, "fantasma")],
             padrao, 520, carros)
     return app.perguntar(
-        _perguntar, app, f"{primeiro} vai entrar de carro?",
-        f"{nome} tem o veículo {formatar_placa(placa)} cadastrado. De carro, "
+        _perguntar, app, f"{primeiro} vai entrar com o veículo?",
+        f"{nome} tem o veículo {formatar_placa(placa)} cadastrado. Com o veículo, "
         "a placa entra na visita; a pé, a visita fica sem placa.", placa,
-        [(f"De carro — {formatar_placa(placa)}", COM_CARRO,
+        [(f"Com o veículo — {formatar_placa(placa)}", COM_CARRO,
           variante(COM_CARRO)),
          ("A pé", A_PE, variante(A_PE)),
-         ("Com outro carro", OUTRO_CARRO, "fantasma")],
+         ("Com outro veículo", OUTRO_CARRO, "fantasma")],
         padrao, 520)
 
 
@@ -139,10 +139,10 @@ def saiu_com_o_veiculo(app, nome, estadia):
     placa = formatar_placa(estadia["placa"])
     return app.perguntar(
         _perguntar, app, f"Saiu com o veículo {placa}?",
-        f"{nome} está saindo. O carro registrado com essa pessoa está no "
+        f"{nome} está saindo. O veículo registrado com essa pessoa está no "
         f"estacionamento desde {_desde(app, estadia)}.", estadia["placa"],
-        [("Saiu de carro", COM_CARRO, "primario"),
-         ("Saiu a pé — o carro fica", A_PE, "secundario")])
+        [("Saiu com o veículo", COM_CARRO, "primario"),
+         ("Saiu a pé — o veículo fica", A_PE, "secundario")])
 
 
 def com_qual_carro(app, nome, estadias):
@@ -154,11 +154,11 @@ def com_qual_carro(app, nome, estadias):
     opcoes = [(f"{formatar_placa(e['placa'])} — desde {_desde(app, e)}",
                e["id"], "primario" if i == 0 else "secundario")
               for i, e in enumerate(estadias)]
-    opcoes.append(("A pé — os carros ficam", A_PE, "fantasma"))
+    opcoes.append(("A pé — os veículos ficam", A_PE, "fantasma"))
     return app.perguntar(
-        _perguntar, app, f"Com qual carro {primeiro} está saindo?",
-        f"{nome} tem {len(estadias)} carros no estacionamento ({placas}). "
-        "Uma pessoa sai com um carro só; o outro fica e sai depois com ela, "
+        _perguntar, app, f"Com qual veículo {primeiro} está saindo?",
+        f"{nome} tem {len(estadias)} veículos no estacionamento ({placas}). "
+        "Uma pessoa sai com um veículo só; o outro fica e sai depois com ela, "
         "com quem pode retirar ou com a senha do administrador.",
         estadias[0]["placa"], opcoes, estadias[0]["id"],
         largura=180 * len(estadias) + 260)
@@ -174,13 +174,13 @@ def entrar_com_outro_carro(app, nome, placa_nova, estadias):
                    "primario")]
         texto = (f"{nome} já tem "
                  + " e ".join(f"o {p} (desde {d})" for p, d in carros)
-                 + f" no estacionamento. Um terceiro carro, o "
+                 + f" no estacionamento. Um terceiro veículo, o "
                    f"{formatar_placa(placa_nova)}, só entra com a senha de um "
                    "administrador. Se um deles já saiu, corrija.")
     else:
         opcoes = [("Entrar — ficam os dois", ENTRAR, "primario")]
         texto = (f"{nome} está entrando com o {formatar_placa(placa_nova)}. "
-                 "Se o carro de antes ainda está lá, os dois ficam no "
+                 "Se o veículo de antes ainda está lá, os dois ficam no "
                  "estacionamento; se ele saiu sem registro, corrija agora.")
     opcoes += [(f"O {p} já saiu", (JA_SAIU, e["id"]), "secundario")
                for (p, _), e in zip(carros, estadias)]
@@ -194,12 +194,12 @@ def responsavel_saiu_junto(app, estadia):
     """JUNTO, SO_CARRO ou None (cancelou)."""
     primeiro = estadia["nome"].split()[0]
     return app.perguntar(
-        _perguntar, app, f"{primeiro} saiu junto com o carro?",
-        f"O carro {formatar_placa(estadia['placa'])} está saindo e o "
+        _perguntar, app, f"{primeiro} saiu junto com o veículo?",
+        f"O veículo {formatar_placa(estadia['placa'])} está saindo e o "
         f"dono, {estadia['nome']}, está no campus. O veículo só sai com o "
         "dono: sem ele, só com a senha de um administrador.", estadia["placa"],
         [("Saiu junto", JUNTO, "primario"),
-         ("Só o carro saiu", SO_CARRO, "secundario")])
+         ("Só o veículo saiu", SO_CARRO, "secundario")])
 
 
 def vai_levar_o_carro(app, nome, estadia, autorizado):
@@ -210,12 +210,12 @@ def vai_levar_o_carro(app, nome, estadia, autorizado):
     onde = ("continua no campus" if estadia["responsavel_dentro"]
             else "está fora do campus")
     return app.perguntar(
-        _perguntar, app, f"Vai levar o carro {placa} de {dono}?",
-        f"{nome} pode retirar este carro (autorizado por "
+        _perguntar, app, f"Vai levar o veículo {placa} de {dono}?",
+        f"{nome} pode retirar este veículo (autorizado por "
         f"{autorizado['criado_por']} em {autorizado['criado_em'][:10]}). "
-        f"O dono, {estadia['nome']}, {onde}. Levando, o carro sai junto, "
+        f"O dono, {estadia['nome']}, {onde}. Levando, o veículo sai junto, "
         "sem a senha do administrador.", estadia["placa"],
-        [("Sim, leva o carro", LEVA, "primario"),
+        [("Sim, leva o veículo", LEVA, "primario"),
          ("Não", NAO_LEVA, "secundario")])
 
 

@@ -51,7 +51,7 @@ from .sintatico import (Alvo, ComandoAjuda, ComandoBuscar, ComandoCadastrar,
 OK, ERRO, AVISO, PERGUNTA, AUTORIZACAO = ("ok", "erro", "aviso", "pergunta",
                                           "autorizacao")
 # opções que não combinam (como duas declarações que se contradizem)
-CONFLITOS = (("placa", "sem carro"), ("as", "em"))
+CONFLITOS = (("placa", "sem veiculo"), ("as", "em"))
 PERIODOS_EM_DIAS = {"hoje": 0, "ontem": 1, "semana": 6, "mes": 29}
 EXEMPLO_NOVA = ('entrada {cpf} visitante nome "Bruno Almeida" '
                 'cel 31987651234 motivo "Reunião"')
@@ -247,9 +247,9 @@ class AnalisadorSemantico:
         sugerida, placa = "", ""
         if "placa" in opcoes:
             placa = opcoes["placa"].valor.valor
-        elif "sem carro" not in opcoes and p.get("placa"):
+        elif "sem veiculo" not in opcoes and p.get("placa"):
             if self.s.estadia_da_placa(p["placa"]) is not None:
-                self._anotar("Carro do cadastro já no estacionamento",
+                self._anotar("Veículo do cadastro já no estacionamento",
                              "RN26", OK, f"o {formatar_placa(p['placa'])} "
                                          "já está lá: a entrada é a pé.")
             else:
@@ -281,14 +281,14 @@ class AnalisadorSemantico:
         self._anotar("Não está no campus", "RN05", OK, "", no.cpf)
         if "placa" in opcoes:
             estadia = self.s.estadia_da_placa(placa)
-            self._exigir(estadia is None, "Carro fora do estacionamento",
+            self._exigir(estadia is None, "Veículo fora do estacionamento",
                          "RN26",
-                         f"o carro {formatar_placa(placa)} já está no "
+                         f"o veículo {formatar_placa(placa)} já está no "
                          f"estacionamento desde {self.s.quando(estadia['entrada'])}"
                          f" (responsável: {estadia['nome']})."
                          if estadia else "", opcoes["placa"],
                          "registre a saída dele pela placa ou entre a pé "
-                         '("sem carro").')
+                         '("sem veículo").')
         if "as" in opcoes or "em" in opcoes:
             quando = opcoes.get("as") or opcoes.get("em")
             self._exigir(momento <= self.agora, "Entrada não está no futuro",
@@ -319,7 +319,7 @@ class AnalisadorSemantico:
             self._anotar("Horário da categoria e lançamento retroativo",
                          "RN17, RN24", OK)
         if sugerida:
-            self._anotar("Vai entrar de carro?", "RN34", PERGUNTA,
+            self._anotar("Vai entrar com o veículo?", "RN34", PERGUNTA,
                          f"tem a placa {formatar_placa(sugerida)} no "
                          "cadastro: abre a mesma pergunta do formulário.")
         if registro["placa"]:
@@ -337,7 +337,7 @@ class AnalisadorSemantico:
         os mesmos diálogos do formulário."""
         outros = [e for e in self.s.estadias_do_cpf(cpf) if e["placa"] != placa]
         if outros:
-            self._anotar("Outro carro da pessoa no estacionamento", "RN40",
+            self._anotar("Outro veículo da pessoa no estacionamento", "RN40",
                          PERGUNTA, ", ".join(formatar_placa(e["placa"])
                                              for e in outros)
                          + ": abre a pergunta do formulário.")
@@ -357,7 +357,7 @@ class AnalisadorSemantico:
         self._usuario()
         implicito = isinstance(no, ComandoImplicito)
         opcoes = {} if implicito else self._opcoes_unicas(
-            no.opcoes, (("placa", "sem carro"),))
+            no.opcoes, (("placa", "sem veiculo"),))
         if no.alvo.eh_placa:
             return self._saida_do_carro(no, opcoes)
         cpf = self._cpf(no.alvo.valor)
@@ -394,17 +394,17 @@ class AnalisadorSemantico:
         if "placa" in opcoes:
             dados.update(self._saida_com_a_placa(cpf, nome, abertas[0],
                                                  carros, opcoes["placa"]))
-        elif "sem carro" in opcoes:
+        elif "sem veiculo" in opcoes:
             placas = [e["placa"] for e in carros]
             dados.update(com_veiculo={}, a_pe={abertas[0]["id"]: placas})
             self._anotar("Sai a pé", "RN40", OK,
-                         ("os carros ficam: " if len(placas) > 1 else
-                          "o carro fica: " if placas else "sem carro")
+                         ("os veículos ficam: " if len(placas) > 1 else
+                          "o veículo fica: " if placas else "sem veículo")
                          + ", ".join(formatar_placa(p) for p in placas),
-                         opcoes["sem carro"])
+                         opcoes["sem veiculo"])
         elif len(carros) > 1:
-            self._anotar("Com qual carro está saindo?", "RN40", PERGUNTA,
-                         "dois carros no estacionamento: abre a pergunta do "
+            self._anotar("Com qual veículo está saindo?", "RN40", PERGUNTA,
+                         "dois veículos no estacionamento: abre a pergunta do "
                          "formulário.")
         elif carros:
             self._anotar("Saiu com o veículo?", "RN25", PERGUNTA,
@@ -418,28 +418,28 @@ class AnalisadorSemantico:
         placa = opcao.valor.valor
         proprio = next((e for e in carros if e["placa"] == placa), None)
         if proprio is not None:
-            self._anotar("O carro é dela e está no estacionamento", "RN40",
+            self._anotar("O veículo é dela e está no estacionamento", "RN40",
                          OK, formatar_placa(placa), opcao)
             return {"com_veiculo": {visita["id"]: proprio["id"]}}
         levavel = next((e for e in self.s.levaveis(cpf)
                         if e["placa"] == placa), None)
         if levavel is not None and not visita["placa"]:
-            self._anotar("Autorizado a retirar o carro", "RN35", OK,
+            self._anotar("Autorizado a retirar o veículo", "RN35", OK,
                          f"{formatar_placa(placa)} de {levavel['nome']}",
                          opcao)
             return {"com_veiculo": {visita["id"]: levavel["id"]},
                     "levados": {visita["id"]: levavel}}
         estadia = self.s.estadia_da_placa(placa)
         if estadia is None:
-            self._exigir(False, "Carro no estacionamento", "RN25",
-                         f"o carro {formatar_placa(placa)} não está no "
+            self._exigir(False, "Veículo no estacionamento", "RN25",
+                         f"o veículo {formatar_placa(placa)} não está no "
                          "estacionamento.", opcao)
-        self._exigir(False, "O carro é dela ou ela pode retirá-lo",
+        self._exigir(False, "O veículo é dela ou ela pode retirá-lo",
                      "RN32, RN35",
-                     f"o carro {formatar_placa(placa)} é de {estadia['nome']}"
+                     f"o veículo {formatar_placa(placa)} é de {estadia['nome']}"
                      f" e {nome.split()[0]} não está autorizado(a) a "
                      "retirá-lo. O veículo só sai com o dono.", opcao,
-                     "saia sem a placa; o carro sai com o dono.")
+                     "saia sem a placa; o veículo sai com o dono.")
         return {}
 
     def _sem_visita_aberta(self, no, cpf, opcoes):
@@ -447,7 +447,7 @@ class AnalisadorSemantico:
         (sai só com a senha, RN32); senão é erro (RN03)."""
         carros = self.s.estadias_do_cpf(cpf)
         if carros and not opcoes:
-            self._anotar("Pessoa fora do campus, carro no estacionamento",
+            self._anotar("Pessoa fora do campus, veículo no estacionamento",
                          "RN32", AUTORIZACAO,
                          f"o {formatar_placa(carros[0]['placa'])} só sai sem "
                          "o dono com a senha de um administrador.", no.alvo)
@@ -475,16 +475,16 @@ class AnalisadorSemantico:
         lista leva (RN35)."""
         for o in opcoes.values():
             self._exigir(False, "Opções só na saída pelo CPF", "RN27",
-                         "pela placa só sai o carro: as opções valem na "
+                         "pela placa só sai o veículo: as opções valem na "
                          "saída pelo CPF.", o)
         placa = no.alvo.valor.valor
         estadia = self.s.estadia_da_placa(placa)
-        self._exigir(estadia is not None, "Carro no estacionamento", "RN27",
-                     f"o carro {formatar_placa(placa)} não está no "
-                     "estacionamento. Pela placa só sai o carro.", no.alvo,
+        self._exigir(estadia is not None, "Veículo no estacionamento", "RN27",
+                     f"o veículo {formatar_placa(placa)} não está no "
+                     "estacionamento. Pela placa só sai o veículo.", no.alvo,
                      "para a saída de uma pessoa, digite o CPF dela.")
         if estadia["responsavel_dentro"]:
-            self._anotar("Saiu junto com o carro?", "RN32", PERGUNTA,
+            self._anotar("Saiu junto com o veículo?", "RN32", PERGUNTA,
                          f"{estadia['nome']} está no campus: abre a pergunta "
                          "do formulário.")
         else:
@@ -537,17 +537,17 @@ class AnalisadorSemantico:
             placa = o.valor.valor
             self._exigir(placa not in [i.valor.valor for i in incluir],
                          '"placa" e "sem placa" juntos', "variável única",
-                         f"o carro {formatar_placa(placa)} foi incluído e "
+                         f"o veículo {formatar_placa(placa)} foi incluído e "
                          "tirado no mesmo comando.", o)
             self._exigir(placa in atuais, "Placa no cadastro", "RN47",
-                         f"o carro {formatar_placa(placa)} não está no "
+                         f"o veículo {formatar_placa(placa)} não está no "
                          "cadastro: não há o que tirar.", o)
         tiradas = {o.valor.valor for o in tirar}
         lista = [p for p in atuais if p not in tiradas]
         lista += [o.valor.valor for o in incluir]
         ok, msg, placas = validar_placas(
             lista, max(MAXIMO_PLACAS_PESSOA, len(atuais)))
-        self._exigir(ok, f"Até {MAXIMO_PLACAS_PESSOA} carros, cada placa "
+        self._exigir(ok, f"Até {MAXIMO_PLACAS_PESSOA} veículos, cada placa "
                          "válida", "RN47", self._uma_linha(msg),
                      (incluir or tirar or [None])[-1])
         return placas
@@ -589,7 +589,7 @@ class AnalisadorSemantico:
             ("empresa", "empresa"))
             if dados.get(chave, pessoa[chave]) != pessoa[chave]]
         if placas != pessoa["placas"]:
-            mudou.append("carros")
+            mudou.append("veículos")
         dados["placas"] = placas
         self._exigir(bool(mudou), "Algo muda no cadastro", "RF28",
                      f"o cadastro de {pessoa['nome']} já tem esses dados: "

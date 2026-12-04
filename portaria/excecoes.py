@@ -15,6 +15,7 @@ import re
 
 from .dados import (CARRO_JA_SAIU, CODIGO_RECUPERACAO_USADO,
                     EXCECAO_AUTORIZADA, LOTACAO_LIBERADA, OUTRO_CARRO_LIBERADO,
+                    OUTRO_CARRO_LIBERADO_ATE_361,
                     SAIDA_AUTOMATICA_ATUALIZACAO,
                     SAIDA_AUTOMATICA_ENCERRAMENTO, VEICULO_COM_AUTORIZADO,
                     VEICULO_SEM_DONO)
@@ -25,8 +26,9 @@ TIPO_DA_ACAO = {
     VEICULO_SEM_DONO: "Veículo sem o dono",
     VEICULO_COM_AUTORIZADO: "Veículo com autorizado",
     LOTACAO_LIBERADA: "Lotação com senha",
-    CARRO_JA_SAIU: "Carro que já tinha saído",
-    OUTRO_CARRO_LIBERADO: "Terceiro carro",
+    CARRO_JA_SAIU: "Veículo que já tinha saído",
+    OUTRO_CARRO_LIBERADO: "Terceiro veículo",
+    OUTRO_CARRO_LIBERADO_ATE_361: "Terceiro veículo",
     SAIDA_AUTOMATICA_ENCERRAMENTO: "Saída automática",
     SAIDA_AUTOMATICA_ATUALIZACAO: "Saída automática",
     CODIGO_RECUPERACAO_USADO: "Código de recuperação",
@@ -34,7 +36,7 @@ TIPO_DA_ACAO = {
 # opções do filtro "Tipo", na ordem da tela
 TIPOS = (HORARIO, RETROATIVO, MAIS_DE_24H, "Veículo sem o dono",
          "Veículo com autorizado", "Lotação com senha",
-         "Carro que já tinha saído", "Terceiro carro", "Saída automática",
+         "Veículo que já tinha saído", "Terceiro veículo", "Saída automática",
          "Código de recuperação")
 TODOS = "Todos"
 SEM_VALOR = "—"

@@ -835,18 +835,18 @@ class TestDescreverVeiculo(unittest.TestCase):
     def test_os_textos(self):
         casos = [
             (dict(placa="BRA2E19", saiu_com=self.carro()),
-             "Entrou de carro (BRA2E19) · saiu de carro"),
+             "Entrou com o veículo (BRA2E19) · saiu com o veículo"),
             (dict(placa="BRA2E19", carro_ficou=True),
-             "Entrou de carro (BRA2E19) · saiu a pé, o carro ficou no "
+             "Entrou com o veículo (BRA2E19) · saiu a pé, o veículo ficou no "
              "estacionamento"),
             (dict(cpf=BRUNO, saiu_com=self.carro("RIO3F45")),
-             "Entrou a pé · saiu com o carro RIO3F45, de Carla Nogueira"),
+             "Entrou a pé · saiu com o veículo RIO3F45, de Carla Nogueira"),
             (dict(), "Entrou a pé · saiu a pé"),
             (dict(saiu_com=self.carro()),
-             "Entrou a pé · saiu com o carro BRA2E19"),       # voltou buscar
+             "Entrou a pé · saiu com o veículo BRA2E19"),       # voltou buscar
             (dict(placa="QWE1234", saiu_com=self.carro("QWE1234")),
-             "Entrou de carro (QWE-1234) · saiu de carro"),   # placa antiga
-            (dict(saida="", placa="BRA2E19"), "Entrou de carro (BRA2E19)"),
+             "Entrou com o veículo (QWE-1234) · saiu com o veículo"),   # placa antiga
+            (dict(saida="", placa="BRA2E19"), "Entrou com o veículo (BRA2E19)"),
             (dict(saida=""), "Entrou a pé"),
         ]
         for mudancas, esperado in casos:
@@ -869,11 +869,11 @@ class TestDescreverVeiculo(unittest.TestCase):
         estadia: saía junto com a pessoa."""
         self.assertEqual(
             descrever_veiculo(self.visita(placa="BRA2E19", com_estadia=False)),
-            "Entrou de carro (BRA2E19) · saiu de carro")
+            "Entrou com o veículo (BRA2E19) · saiu com o veículo")
         self.assertEqual(
             descrever_veiculo(self.visita(placa="BRA2E19", com_estadia=False,
                                           carro_ficou=True)),
-            "Entrou de carro (BRA2E19) · saiu de carro")
+            "Entrou com o veículo (BRA2E19) · saiu com o veículo")
         # a pé e sem estadia: continua a pé
         self.assertEqual(descrever_veiculo(self.visita(com_estadia=False)),
                          "Entrou a pé · saiu a pé")
@@ -881,7 +881,7 @@ class TestDescreverVeiculo(unittest.TestCase):
     def test_dicionario_sem_as_chaves_novas(self):
         """Sem "com_estadia" vale como com estadia (a pé)."""
         r = {"cpf": CARLA, "placa": "BRA2E19", "saida": "19/10/2026 10:00"}
-        self.assertEqual(descrever_veiculo(r), "Entrou de carro (BRA2E19) · "
+        self.assertEqual(descrever_veiculo(r), "Entrou com o veículo (BRA2E19) · "
                                                "saiu a pé")
         self.assertEqual(descrever_veiculo({}), "Entrou a pé")
 
@@ -906,7 +906,7 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
         self.assertFalse(bruno["com_estadia"])
 
     def test_visitas_abertas(self):
-        self.assertEqual(self.textos(CARLA), ["Entrou de carro (BRA2E19)"])
+        self.assertEqual(self.textos(CARLA), ["Entrou com o veículo (BRA2E19)"])
         self.assertEqual(self.textos(BRUNO), ["Entrou a pé"])
 
     def test_dono_sai_de_carro(self):
@@ -917,7 +917,7 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
                                          "nome": "Carla Nogueira"})
         self.assertFalse(v["carro_ficou"])
         self.assertEqual(self.textos(CARLA),
-                         ["Entrou de carro (BRA2E19) · saiu de carro"])
+                         ["Entrou com o veículo (BRA2E19) · saiu com o veículo"])
 
     def test_dono_sai_a_pe_e_o_carro_fica(self):
         self.carla_sai_a_pe()
@@ -925,7 +925,7 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
         self.assertIsNone(v["saiu_com"])
         self.assertTrue(v["carro_ficou"])
         self.assertEqual(self.textos(CARLA),
-                         ["Entrou de carro (BRA2E19) · saiu a pé, o carro "
+                         ["Entrou com o veículo (BRA2E19) · saiu a pé, o veículo "
                           "ficou no estacionamento"])
 
     def test_a_pe_e_a_pe(self):
@@ -942,11 +942,11 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
         self.assertEqual(bruno["saiu_com"], {"placa": "BRA2E19", "cpf": CARLA,
                                              "nome": "Carla Nogueira"})
         self.assertEqual(self.textos(BRUNO),
-                         ["Entrou a pé · saiu com o carro BRA2E19, de Carla "
+                         ["Entrou a pé · saiu com o veículo BRA2E19, de Carla "
                           "Nogueira"])
         # para a Carla, o carro ficou quando ela saiu (saiu depois, com ele)
         self.assertEqual(self.textos(CARLA),
-                         ["Entrou de carro (BRA2E19) · saiu a pé, o carro "
+                         ["Entrou com o veículo (BRA2E19) · saiu a pé, o veículo "
                           "ficou no estacionamento"])
 
     def test_nome_do_dono_e_o_do_cadastro_atual(self):
@@ -959,7 +959,7 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
         con.commit()
         con.close()
         self.assertEqual(self.textos(BRUNO),
-                         ["Entrou a pé · saiu com o carro BRA2E19, de Carla "
+                         ["Entrou a pé · saiu com o veículo BRA2E19, de Carla "
                           "Nogueira Souza"])
 
     def test_dono_sai_a_pe_e_volta_para_buscar_o_carro(self):
@@ -975,8 +975,8 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
         self.assertFalse(recente["com_estadia"])
         self.assertTrue(antiga["carro_ficou"])
         self.assertEqual(self.textos(CARLA),
-                         ["Entrou a pé · saiu com o carro BRA2E19",
-                          "Entrou de carro (BRA2E19) · saiu a pé, o carro "
+                         ["Entrou a pé · saiu com o veículo BRA2E19",
+                          "Entrou com o veículo (BRA2E19) · saiu a pé, o veículo "
                           "ficou no estacionamento"])
 
     def test_desfazer_a_saida_apaga_o_carro_da_saida(self):
@@ -999,7 +999,7 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
                                     entrada="18/10/2026 08:00",
                                     saida="18/10/2026 12:00"), autor="paulo")
         self.assertEqual(self.textos(EVA),
-                         ["Entrou de carro (RIO3F45) · saiu de carro"])
+                         ["Entrou com o veículo (RIO3F45) · saiu com o veículo"])
 
     def test_visita_antiga_sem_estadia_saiu_de_carro(self):
         """Caso legado (dados de antes do esquema v8): placa na visita e
@@ -1018,7 +1018,7 @@ class TestComoEntrouESaiuNoBanco(BaseAutorizadosNoBanco):
         self.assertEqual((v["saiu_com"], v["carro_ficou"], v["com_estadia"]),
                          (None, False, False))
         self.assertEqual(self.textos(EVA),
-                         ["Entrou de carro (RIO3F45) · saiu de carro"])
+                         ["Entrou com o veículo (RIO3F45) · saiu com o veículo"])
 
     def test_anonimizada_nao_mostra_nome_nem_placa(self):
         """Corrigido na 3.5 (LGPD; achado por este teste): a anonimização não mexe em estadias_veiculo, e o
@@ -1058,14 +1058,14 @@ class TestHistoricoNaFicha(BaseAutorizadosNaTela):
         self.saida_rapida(BRUNO)
         self.assertIsNone(self.banco.estadia_aberta(placa="BRA2E19"))
         texto = self.ficha(BRUNO)
-        self.assertIn("Entrou a pé · saiu com o carro BRA2E19, de Carla "
+        self.assertIn("Entrou a pé · saiu com o veículo BRA2E19, de Carla "
                       "Nogueira", texto)
         texto = self.ficha(CARLA)
-        self.assertIn("Entrou de carro (BRA2E19) · saiu a pé, o carro ficou "
+        self.assertIn("Entrou com o veículo (BRA2E19) · saiu a pé, o veículo ficou "
                       "no estacionamento", texto)
         visita, = self.app.tela_pessoas.visitas
-        self.assertEqual(visita["veiculo"], "Entrou de carro (BRA2E19) · "
-                                            "saiu a pé, o carro ficou no "
+        self.assertEqual(visita["veiculo"], "Entrou com o veículo (BRA2E19) · "
+                                            "saiu a pé, o veículo ficou no "
                                             "estacionamento")
 
     def test_ficha_com_a_visita_aberta_so_diz_como_entrou(self):

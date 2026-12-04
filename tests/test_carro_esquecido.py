@@ -32,10 +32,10 @@ class TestCarrosEsquecidosPuros(unittest.TestCase):
             self.config, [estadia()], dentro)), 1)
         self.assertEqual(horarios.aviso_carros_esquecidos(
             self.config, [estadia(), estadia()], dentro),
-            "2 carros com o dono fora do campus — fechamento às 23:00")
+            "2 veículos com o dono fora do campus — fechamento às 23:00")
         self.assertEqual(horarios.aviso_carros_esquecidos(
             self.config, [estadia()], dentro),
-            "1 carro com o dono fora do campus — fechamento às 23:00")
+            "1 veículo com o dono fora do campus — fechamento às 23:00")
 
     def test_dono_no_campus_ou_carro_pendente_nao_contam(self):
         dentro = QUARTA.replace(hour=22, minute=40)
@@ -74,7 +74,7 @@ class TestFaixaDoCarroEsquecido(BaseInterface):
         self.tela.ao_passar_o_tempo()
         self.assertTrue(self.faixa().winfo_manager())
         self.assertEqual(self.faixa().lbl.cget("text"),
-                         "1 carro com o dono fora do campus — fechamento às "
+                         "1 veículo com o dono fora do campus — fechamento às "
                          "23:00")
         self.faixa().comando()                              # "Ver veículos"
         self.assertEqual(self.tela.lista, "Veículos")

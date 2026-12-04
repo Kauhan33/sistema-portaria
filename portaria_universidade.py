@@ -21,7 +21,7 @@ Organização do código (pasta portaria/):
     consultas.py       busca e números do Painel (versão em Python)
     usuarios.py        perfis, permissões, login e troca de senha
     senhas.py          hash das senhas (PBKDF2) e códigos de recuperação
-    veiculos.py        quem pode retirar o carro e lotação (funções puras)
+    veiculos.py        quem pode retirar o veículo e lotação (funções puras)
     backup.py          backup do banco e exportação para CSV
     linguagem/         a linguagem de comandos (2.4): lexico.py (tokens),
                        gramatica.py (EBNF e conferência LL(1)),
@@ -43,7 +43,7 @@ Organização do código (pasta portaria/):
     tela_configuracoes.py  Configurações dos horários (só administrador)
     tela_edicao.py     janela "Corrigir registro"
     tela_autorizacao.py  diálogo "Autorização do administrador"
-    tela_veiculo.py    perguntas do carro ("Saiu com o veículo?"...)
+    tela_veiculo.py    perguntas do veículo ("Saiu com o veículo?"...)
     seletor_data.py    calendário e relógio dos campos de data e hora
     tela_senha.py      janela "Trocar minha senha"
 Testes automatizados: python -m unittest
@@ -82,11 +82,11 @@ if __name__ == "__main__":
 #
 # 1) TOKEN (análise léxica)
 #    O token é um objeto com tipo, lexema, coluna e valor, em
-#    portaria/linguagem/lexico.py, linha 128:
+#    portaria/linguagem/lexico.py, linha 130:
 #        class Token:
 #    e o analisador léxico cria um token PLACA (depois que o autômato
 #    finito da placa, TRANSICOES_PLACA, aceita o lexema) em
-#    portaria/linguagem/lexico.py, linha 236:
+#    portaria/linguagem/lexico.py, linha 238:
 #        return Token(PLACA, lexema, coluna,
 #    Para o comando "saida placa ABC1D23" os tokens são:
 #        COMANDO "saida" (coluna 1), PALAVRA_CHAVE "placa" (coluna 7),

@@ -206,7 +206,7 @@ class TestCorrecaoDaPlaca(BaseRegras):
         p = self.banco.buscar_pessoa(ANA)
         self.assertEqual(p["placas"], ["ABC1D23"])
         self.assertEqual(p["placa"], "ABC1D23")
-        self.assertIn("ABC1D28 tirada dos carros",
+        self.assertIn("ABC1D28 tirada dos veículos",
                       self.banco.listar_eventos()[1]["detalhe"]
                       + self.banco.listar_eventos()[0]["detalhe"])
 

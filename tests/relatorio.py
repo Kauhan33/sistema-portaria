@@ -2117,11 +2117,14 @@ CASOS = [
          "Abrir Movimento › Veículos; procurar \"carro\" em todos os textos "
          "do programa; na linguagem, \"saida CPF sem veiculo\", \"sem "
          "veículo\" e \"sem carro\"; ler no relatório de exceções um "
-         "\"Terceiro carro\" gravado antes da 3.6.2.",
+         "\"Terceiro carro\" gravado antes da 3.6.2; ver os textos mais "
+         "longos ao lado de um link (ficha e faixas).",
          "O Movimento diz \"duplo clique registra a saída do veículo\" "
          "(achado do aluno); nenhum texto da tela fala em carro; as três "
          "formas dão a mesma saída a pé; a exceção antiga aparece como "
-         "\"Terceiro veículo\" (o histórico encadeado não se reescreve).",
+         "\"Terceiro veículo\" (o histórico encadeado não se reescreve); "
+         "\"Quem pode retirar NEY-4829\" e a faixa \"... fechamento às "
+         "23:00\" aparecem inteiros.",
          ["test_v362.TestNenhumCarroNaTela.test_nenhum_texto_fala_em_carro",
           "test_v362.TestNenhumCarroNaTela.test_a_varredura_acha_um_texto_com_carro",
           "test_v362.TestMovimentoVeiculos.test_status_da_lista_de_veiculos",
@@ -2133,7 +2136,9 @@ CASOS = [
           "test_v362.TestTerceiroVeiculoNasExcecoes.test_o_evento_novo_fala_em_veiculo",
           "test_v362.TestTerceiroVeiculoNasExcecoes.test_o_nome_antigo_continua_sendo_a_mesma_excecao",
           "test_v362.TestTerceiroVeiculoNasExcecoes.test_filtro_tipo_sem_carro",
-          "test_v362.TestTerceiroVeiculoNasExcecoes.test_evento_antigo_no_relatorio_de_excecoes"]),
+          "test_v362.TestTerceiroVeiculoNasExcecoes.test_evento_antigo_no_relatorio_de_excecoes",
+          "test_v362.TestTextosMaioresCabem.test_quem_pode_retirar_cabe_ao_lado_de_desativar_placa",
+          "test_v362.TestTextosMaioresCabem.test_faixa_com_link_nao_corta_o_fim_do_texto"]),
     caso_da_linguagem(
         "CT-108", "Semântico", ["RN46", "RN48"], NEGATIVO,
         "Empresa e motivo: as mesmas regras do formulário",

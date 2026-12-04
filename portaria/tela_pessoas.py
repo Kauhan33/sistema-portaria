@@ -705,7 +705,8 @@ class AbaPessoas:
             self.seletor_ficha.definir_texto("Veículo", "Veículo")
             return
         self.lbl_veiculo.config(
-            text=f"Quem pode retirar o veículo {formatar_placa(placa)}",
+            # 3.6.2: curto, para caber ao lado de "Desativar placa"
+            text=f"Quem pode retirar {formatar_placa(placa)}",
             font=FONTE["rotulo"], fg=COR["texto"])
         if self.compacta:       # tela baixa: a dica sai da frente
             self.lbl_veiculo_dica.pack_forget()

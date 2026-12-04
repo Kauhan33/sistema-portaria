@@ -19,7 +19,11 @@ import re
 import tokenize
 import unittest
 
+import tkinter as tk
+
 from portaria import dados, excecoes
+from portaria.componentes import Aviso
+from portaria.dados_modulos import cpf_ficticio
 from portaria.linguagem.lexico import PALAVRAS_CHAVE, PALAVRA_CHAVE, tokenizar
 from portaria.tela_controle import LISTAS
 
@@ -161,6 +165,51 @@ class TestTerceiroVeiculoNasExcecoes(unittest.TestCase):
         self.assertEqual(linha["tipos"], ["Terceiro veículo"])
         self.assertEqual(excecoes.filtrar([linha], "Terceiro veículo"),
                          [linha])
+
+
+class TestTextosMaioresCabem(BaseInterface):
+    """"veículo" é mais comprido que "carro": os textos que ficam numa
+    linha ao lado de um link continuam inteiros (achado nos prints da
+    3.6.2: "Quem pode retirar o veículo NE…" e "fechamento às 23:0")."""
+
+    def test_quem_pode_retirar_cabe_ao_lado_de_desativar_placa(self):
+        otavio = cpf_ficticio(862883667)
+        self.banco.cadastrar_pessoa(otavio, "Otávio Reis", "31987654321",
+                                    ["NEY4829", "QWE1E34"], "Visitante",
+                                    "ana.admin", empresa="")
+        self.app.ir_para(self.app.aba_pessoas)
+        aba = self.app.tela_pessoas
+        aba.atualizar()
+        for linha in aba.tabela.get_children():
+            if aba.tabela.set(linha, "nome") == "Otávio Reis":
+                aba.tabela.selection_set(linha)
+                aba.ao_selecionar()
+        aba.seletor_ficha.selecionar("Veículo")
+        self.janela.deiconify()
+        for geometria in ("1475x1100", "1280x800", "1100x600"):
+            with self.subTest(geometria=geometria):
+                self.janela.geometry(geometria)
+                self.janela.update()
+                lbl = aba.lbl_veiculo
+                self.assertEqual(lbl.cget("text"), "Quem pode retirar NEY-4829")
+                self.assertLessEqual(lbl.winfo_reqwidth(), lbl.winfo_width())
+
+    def test_faixa_com_link_nao_corta_o_fim_do_texto(self):
+        self.janela.deiconify()
+        caixa = tk.Frame(self.janela, height=200)
+        caixa.place(x=0, y=0)
+        aviso = Aviso(caixa)
+        aviso.pack(fill="x")
+        caixa.pack_propagate(False)
+        for largura in range(300, 561, 20):
+            with self.subTest(largura=largura):
+                caixa.configure(width=largura)
+                aviso.mostrar("alerta", "1 veículo com o dono fora do campus "
+                              "— fechamento às 23:00", acao="Ver veículos",
+                              comando=lambda: None)
+                self.janela.update()
+                self.assertLessEqual(aviso.lbl.winfo_reqwidth(),
+                                     aviso.lbl.winfo_width())
 
 
 if __name__ == "__main__":

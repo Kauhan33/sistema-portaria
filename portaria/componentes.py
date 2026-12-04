@@ -1126,10 +1126,14 @@ class Aviso(tk.Frame):
         self.interno.pack_configure(pady=px(vertical))
 
     def _ao_redimensionar(self, event=None):
-        # menos as margens internas e o ícone
-        largura = self.cv.winfo_width() - px(60)
+        # o que sobra para o texto: a largura menos as margens internas
+        # (12 + 12), o ícone e o espaço dele (8), o link e o espaço dele
+        # (12) e uma folga (o Label tem borda). 3.6.2: antes era "menos
+        # 60", que não bastava com o link e cortava o fim da 2ª linha
+        largura = (self.cv.winfo_width() - px(24 + 8 + 6)
+                   - self.lbl_icone.winfo_reqwidth())
         if self.acao is not None:
-            largura -= self.acao.winfo_reqwidth()
+            largura -= self.acao.winfo_reqwidth() + px(12)
         self.lbl.config(wraplength=max(largura, px(120)))
         self._desenhar()
 

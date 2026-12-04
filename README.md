@@ -136,7 +136,7 @@ logado e ativo.
 python -m unittest -v
 ```
 
-1629 testes (biblioteca padrão `unittest`) cobrindo o **enunciado da
+1631 testes (biblioteca padrão `unittest`) cobrindo o **enunciado da
 Atividade A3 item por item** (`tests/test_enunciado_a3.py`: as três telas, os
 requisitos técnicos e os desafios extras, além de um teste de que usar as telas
 não consome os recursos do Windows), os **módulos da 3.2**
@@ -1027,7 +1027,11 @@ veículo`); o `sem carro` de antes continua valendo, como sinônimo. O evento
 histórico como estava (o histórico encadeado não se reescreve) e aparece nas
 exceções como "Terceiro veículo"; os novos já se gravam com "veículo". Um
 teste varre todos os textos do programa e falha se "carro" voltar (CT-164).
-Sem mudança no banco.
+Os prints refeitos mostraram dois textos cortados, corrigidos e travados por
+teste: "Quem pode retirar o veículo NEY-4829" (na ficha, ao lado de
+"Desativar placa"; agora "Quem pode retirar NEY-4829") e o fim da segunda
+linha das faixas com link ("fechamento às 23:0"), que já acontecia antes em
+algumas larguras de janela. Sem mudança no banco.
 
 **3.6.1** (30/11/2026) — **correção**: no Controle de acesso, o
 link **Console** (embaixo do campo Comando) abria o console na página
